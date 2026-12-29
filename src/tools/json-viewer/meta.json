@@ -1,0 +1,19 @@
+{
+  "slug": "json-viewer",
+  "category": "data",
+  "tags": ["json", "formatter", "viewer"],
+  "icon": "Braces",
+  "featured": true,
+  "i18n": {
+    "en": {
+      "name": "JSON Viewer & Formatter",
+      "description": "Format, inspect, and minify JSON entirely in your browser.",
+      "help": "Paste JSON into the input, then choose Format or Minify. Invalid input never leaves your browser and shows a precise parser error."
+    },
+    "zh": {
+      "name": "JSON 查看与格式化",
+      "description": "在浏览器本地格式化、检查、压缩 JSON。",
+      "help": "将 JSON 粘贴到输入框后选择格式化或压缩。解析失败时会显示错误，数据不会上传服务器。"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "en": {"input": "Text to hash", "algorithm": "Algorithm", "digest": "Digest", "copy": "Copy digest", "calculating": "Calculating…"},
+  "zh": {"input": "待哈希文本", "algorithm": "算法", "digest": "摘要", "copy": "复制摘要", "calculating": "计算中…"}
+}

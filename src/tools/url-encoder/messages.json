@@ -1,0 +1,4 @@
+{
+  "en": {"input": "URL component", "result": "Result", "encode": "Encode", "decode": "Decode", "copy": "Copy result"},
+  "zh": {"input": "URL 组件", "result": "结果", "encode": "编码", "decode": "解码", "copy": "复制结果"}
+}
