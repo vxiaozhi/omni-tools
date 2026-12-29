@@ -1,3 +1,5 @@
+English | [简体中文](README.zh-CN.md)
+
 # OmniTools
 
 OmniTools is a local-first collection of browser utilities built with Vite MPA, React, TypeScript, and Tailwind CSS. All tool calculations run in the browser. The Go service is only used for catalog metadata, authentication, stars, favorites, SEO configuration, and custom-tool moderation.
