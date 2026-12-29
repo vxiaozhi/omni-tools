@@ -1,0 +1,9 @@
+node_modules
+dist
+dist-single
+.omnitools
+.git
+.github
+coverage
+*.log
+*.png

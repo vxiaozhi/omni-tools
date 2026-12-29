@@ -1,0 +1,22 @@
+{
+  "en": {
+    "input": "JSON input",
+    "output": "Formatted output",
+    "format": "Format",
+    "minify": "Minify",
+    "indent": "Indent",
+    "clear": "Clear",
+    "copy": "Copy output",
+    "valid": "Valid JSON"
+  },
+  "zh": {
+    "input": "JSON 输入",
+    "output": "格式化结果",
+    "format": "格式化",
+    "minify": "压缩",
+    "indent": "缩进",
+    "clear": "清空",
+    "copy": "复制结果",
+    "valid": "JSON 有效"
+  }
+}

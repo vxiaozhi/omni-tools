@@ -1,0 +1,202 @@
+{
+  "version": "local",
+  "generatedAt": "local",
+  "site": {
+    "seo": {
+      "en": {
+        "title": "OmniTools — Private browser tools",
+        "description": "Fast, private developer and everyday utilities that run entirely in your browser.",
+        "keywords": [
+          "online tools",
+          "developer tools",
+          "local first"
+        ]
+      },
+      "zh": {
+        "title": "OmniTools — 浏览器本地工具集",
+        "description": "快速、隐私友好的开发者与日常工具，所有计算都在浏览器本地完成。",
+        "keywords": [
+          "在线工具",
+          "开发者工具",
+          "本地计算"
+        ]
+      }
+    },
+    "community": {
+      "x": "https://x.com/omnitools",
+      "telegram": "https://t.me/omnitools",
+      "discord": "https://discord.gg/omnitools"
+    },
+    "umami": {
+      "scriptUrl": "",
+      "websiteId": ""
+    }
+  },
+  "systemTools": [
+    {
+      "kind": "system",
+      "slug": "base64-string-converter",
+      "path": "/tools/base64-string-converter",
+      "category": "encoding",
+      "tags": [
+        "base64",
+        "unicode",
+        "encode"
+      ],
+      "icon": "Binary",
+      "featured": false,
+      "starCount": 0,
+      "i18n": {
+        "en": {
+          "name": "Base64 String Converter",
+          "description": "Encode and decode UTF-8 text to or from Base64 locally.",
+          "help": "Choose Encode to turn input text into Base64, or Decode to restore UTF-8 text. Malformed Base64 is rejected before decoding."
+        },
+        "zh": {
+          "name": "Base64 字符串转换",
+          "description": "在本地将 UTF-8 文本与 Base64 相互转换。",
+          "help": "选择编码将文本转换为 Base64，或选择解码还原 UTF-8 文本。格式错误的 Base64 会被拒绝。"
+        }
+      },
+      "seo": null
+    },
+    {
+      "kind": "system",
+      "slug": "date-time-converter",
+      "path": "/tools/date-time-converter",
+      "category": "time",
+      "tags": [
+        "timestamp",
+        "date",
+        "iso",
+        "epoch"
+      ],
+      "icon": "Clock3",
+      "featured": false,
+      "starCount": 0,
+      "i18n": {
+        "en": {
+          "name": "Date & Timestamp Converter",
+          "description": "Convert Unix seconds, milliseconds, ISO dates, and local time.",
+          "help": "Enter a Unix timestamp (10 digits for seconds or 13 for milliseconds) or an ISO/date string. All conversions run locally using your browser timezone."
+        },
+        "zh": {
+          "name": "日期与时间戳转换",
+          "description": "转换 Unix 秒、毫秒、ISO 日期和本地时间。",
+          "help": "输入 Unix 时间戳（10 位为秒，13 位为毫秒）或 ISO/日期字符串。转换使用浏览器本地时区完成。"
+        }
+      },
+      "seo": null
+    },
+    {
+      "kind": "system",
+      "slug": "hash-text",
+      "path": "/tools/hash-text",
+      "category": "crypto",
+      "tags": [
+        "hash",
+        "sha256",
+        "sha512",
+        "security"
+      ],
+      "icon": "Hash",
+      "featured": false,
+      "starCount": 0,
+      "i18n": {
+        "en": {
+          "name": "Text Hash Generator",
+          "description": "Generate SHA-1, SHA-256, and SHA-512 digests with Web Crypto.",
+          "help": "Enter text and choose a digest algorithm. Hashing is performed by the browser's Web Crypto API and never sent to a server."
+        },
+        "zh": {
+          "name": "文本哈希生成器",
+          "description": "使用 Web Crypto 生成 SHA-1、SHA-256 和 SHA-512 摘要。",
+          "help": "输入文本并选择摘要算法。计算完全由浏览器 Web Crypto API 完成，不会发送到服务器。"
+        }
+      },
+      "seo": null
+    },
+    {
+      "kind": "system",
+      "slug": "json-viewer",
+      "path": "/tools/json-viewer",
+      "category": "data",
+      "tags": [
+        "json",
+        "formatter",
+        "viewer"
+      ],
+      "icon": "Braces",
+      "featured": true,
+      "starCount": 0,
+      "i18n": {
+        "en": {
+          "name": "JSON Viewer & Formatter",
+          "description": "Format, inspect, and minify JSON entirely in your browser.",
+          "help": "Paste JSON into the input, then choose Format or Minify. Invalid input never leaves your browser and shows a precise parser error."
+        },
+        "zh": {
+          "name": "JSON 查看与格式化",
+          "description": "在浏览器本地格式化、检查、压缩 JSON。",
+          "help": "将 JSON 粘贴到输入框后选择格式化或压缩。解析失败时会显示错误，数据不会上传服务器。"
+        }
+      },
+      "seo": null
+    },
+    {
+      "kind": "system",
+      "slug": "url-encoder",
+      "path": "/tools/url-encoder",
+      "category": "web",
+      "tags": [
+        "url",
+        "encode",
+        "decode"
+      ],
+      "icon": "Link2",
+      "featured": true,
+      "starCount": 0,
+      "i18n": {
+        "en": {
+          "name": "URL Encoder & Decoder",
+          "description": "Safely encode or decode URL components with local error handling.",
+          "help": "Choose Encode or Decode and paste a single URL component. Unicode text is encoded as UTF-8 percent sequences."
+        },
+        "zh": {
+          "name": "URL 编码与解码",
+          "description": "在本地安全地编码或解码 URL 组件。",
+          "help": "选择编码或解码并粘贴单个 URL 组件。Unicode 字符会按 UTF-8 编码为百分号序列。"
+        }
+      },
+      "seo": null
+    },
+    {
+      "kind": "system",
+      "slug": "uuid-generator",
+      "path": "/tools/uuid-generator",
+      "category": "developer",
+      "tags": [
+        "uuid",
+        "guid",
+        "random"
+      ],
+      "icon": "Fingerprint",
+      "featured": false,
+      "starCount": 0,
+      "i18n": {
+        "en": {
+          "name": "UUID v4 Generator",
+          "description": "Generate cryptographically random UUID v4 values in batches.",
+          "help": "Choose between 1 and 100 UUIDs. Values use the browser's cryptographic randomUUID implementation and are regenerated on demand."
+        },
+        "zh": {
+          "name": "UUID v4 生成器",
+          "description": "批量生成基于密码学随机数的 UUID v4。",
+          "help": "可一次生成 1 至 100 个 UUID，使用浏览器加密安全的 randomUUID 实现，并在需要时重新生成。"
+        }
+      },
+      "seo": null
+    }
+  ],
+  "userTools": []
+}

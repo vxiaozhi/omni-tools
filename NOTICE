@@ -1,0 +1,11 @@
+OmniTools is licensed under GNU GPL version 3.
+
+The initial browser tools adapt behavior and concepts from it-tools:
+https://github.com/CorentinTh/it-tools
+Copyright Corentin Thomasset and it-tools contributors.
+it-tools is distributed under GNU GPL version 3.
+
+The implementation in this repository is a React + TypeScript rebuild with a
+different tool-discovery, sharing, catalog, and local-fallback architecture.
+When copying or adapting additional upstream source, preserve upstream notices
+and comply with GPL-3.0.

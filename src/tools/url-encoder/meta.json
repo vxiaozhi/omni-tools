@@ -1,0 +1,19 @@
+{
+  "slug": "url-encoder",
+  "category": "web",
+  "tags": ["url", "encode", "decode"],
+  "icon": "Link2",
+  "featured": true,
+  "i18n": {
+    "en": {
+      "name": "URL Encoder & Decoder",
+      "description": "Safely encode or decode URL components with local error handling.",
+      "help": "Choose Encode or Decode and paste a single URL component. Unicode text is encoded as UTF-8 percent sequences."
+    },
+    "zh": {
+      "name": "URL 编码与解码",
+      "description": "在本地安全地编码或解码 URL 组件。",
+      "help": "选择编码或解码并粘贴单个 URL 组件。Unicode 字符会按 UTF-8 编码为百分号序列。"
+    }
+  }
+}

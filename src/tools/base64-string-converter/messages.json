@@ -1,0 +1,4 @@
+{
+  "en": {"input": "Text or Base64", "result": "Result", "encode": "Text → Base64", "decode": "Base64 → Text", "copy": "Copy result"},
+  "zh": {"input": "文本或 Base64", "result": "结果", "encode": "文本 → Base64", "decode": "Base64 → 文本", "copy": "复制结果"}
+}

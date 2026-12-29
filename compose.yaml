@@ -1,0 +1,42 @@
+services:
+  server:
+    build:
+      context: ${OMNI_TOOLS_SERVER_DIR:-../omni-tools-server}
+    environment:
+      APP_ENV: production
+      PORT: "8080"
+      DATABASE_URL: postgres://omnitools:omnitools@postgres:5432/omnitools?sslmode=disable
+      CATALOG_REFRESH_INTERVAL: ${CATALOG_REFRESH_INTERVAL:-60s}
+      CORS_ORIGINS: ${OMNITOOLS_ORIGIN:-http://localhost:8088}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-change-me-now}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    expose:
+      - "8080"
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: omnitools
+      POSTGRES_USER: omnitools
+      POSTGRES_PASSWORD: omnitools
+    volumes:
+      - omnitools_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U omnitools -d omnitools"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  frontend:
+    build: .
+    ports:
+      - "${FRONTEND_PORT:-8088}:80"
+    depends_on:
+      - server
+
+volumes:
+  omnitools_pgdata:
