@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://omnitools.dev/schemas/slots-1.json",
+  "title": "OmniTools host slots",
+  "type": "object",
+  "required": ["name"],
+  "properties": {
+    "name": {
+      "enum": ["header-actions", "tool-actions", "footer-community"]
+    },
+    "pluginId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "element": {
+      "type": "string"
+    }
+  }
+}

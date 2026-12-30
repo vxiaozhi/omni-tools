@@ -1,4 +1,4 @@
 {
-  "en": {"count": "Number of UUIDs", "generate": "Generate", "result": "UUIDs", "copy": "Copy all", "invalid": "Choose a count between 1 and 100."},
-  "zh": {"count": "UUID 数量", "generate": "重新生成", "result": "UUID 列表", "copy": "复制全部", "invalid": "请选择 1 到 100 之间的数量。"}
+  "en": {"count": "Number of UUIDs", "generate": "Generate", "result": "UUIDs", "copy": "Copy all", "download": "Download", "invalid": "Choose a count between 1 and 100."},
+  "zh": {"count": "UUID 数量", "generate": "重新生成", "result": "UUID 列表", "copy": "复制全部", "download": "下载", "invalid": "请选择 1 到 100 之间的数量。"}
 }

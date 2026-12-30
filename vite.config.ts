@@ -2,95 +2,129 @@ import fs from "node:fs";
 import path from "node:path";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
-import { discoverTools, ensureToolArtifacts, generatedToolEntries, ROOT } from "./scripts/tools.mjs";
+import {
+  discoverTools,
+  ensureToolArtifacts,
+  generatedRouteEntries,
+  htmlOutputTargets,
+  ROOT,
+  toCatalogPlugin
+} from "./scripts/tools.mjs";
+import { buildPlugins } from "./scripts/plugin-builder.mjs";
 
-function omniToolsPlugin(singleTool?: string): Plugin {
-  const tools = ensureToolArtifacts();
+function copyDirectory(source: string, target: string) {
+  if (!fs.existsSync(source)) return;
+  fs.mkdirSync(target, { recursive: true });
+  for (const entry of fs.readdirSync(source, { withFileTypes: true })) {
+    const from = path.join(source, entry.name);
+    const to = path.join(target, entry.name);
+    if (entry.isDirectory()) copyDirectory(from, to);
+    else fs.copyFileSync(from, to);
+  }
+}
+
+function omniToolsPlugin(options: {
+  command: "build" | "serve";
+  tools: ReturnType<typeof discoverTools>;
+  outDir: string;
+  input: Record<string, string>;
+}): Plugin {
+  const { command, tools, outDir, input } = options;
   return {
     name: "omnitools-discovery",
     resolveId(id) {
-      if (id === "virtual:tools-manifest") return "\0virtual:tools-manifest";
+      if (id === "virtual:plugin-catalog" || id === "virtual:tools-manifest") {
+        return `\0${id}`;
+      }
     },
     load(id) {
-      if (id === "\0virtual:tools-manifest") {
-        const manifest = tools.map((meta) => ({
-          kind: "system",
-          slug: meta.slug,
-          path: `/tools/${meta.slug}`,
-          category: meta.category,
-          tags: meta.tags,
-          icon: meta.icon,
-          featured: Boolean(meta.featured),
-          starCount: 0,
-          i18n: meta.i18n,
-          seo: meta.seo ?? null
-        }));
-        return `export default ${JSON.stringify(manifest)};`;
+      if (id === "\0virtual:plugin-catalog" || id === "\0virtual:tools-manifest") {
+        return `export default ${JSON.stringify(tools.map(toCatalogPlugin))};`;
       }
     },
-    closeBundle() {
-      const outDir = path.join(ROOT, singleTool ? `dist-single/${singleTool}` : "dist");
-      const generatedRoot = path.join(outDir, ".omnitools", "entries");
-      if (!fs.existsSync(generatedRoot)) return;
-      for (const tool of tools) {
-        const source = path.join(generatedRoot, tool.slug, "index.html");
-        if (!fs.existsSync(source)) continue;
-        const target = singleTool
-          ? path.join(outDir, "index.html")
-          : path.join(outDir, "tools", tool.slug, "index.html");
-        fs.mkdirSync(path.dirname(target), { recursive: true });
-        let html = fs.readFileSync(source, "utf8");
-        if (singleTool) html = html.replaceAll("../../../assets/", "./assets/");
-        fs.writeFileSync(target, html);
+    transformIndexHtml: {
+      order: "pre",
+      handler(html, context) {
+        if (command !== "serve") return html;
+        return html
+          .replace(/\s*<meta data-omnitools-csp[^>]*>/i, "")
+          .replace(/\s*<meta http-equiv="Content-Security-Policy"[^>]*>/i, "");
       }
-      fs.rmSync(path.join(outDir, ".omnitools"), { recursive: true, force: true });
     },
     configureServer(server) {
       server.middlewares.use((req, _res, next) => {
         const url = new URL(req.url ?? "/", "http://localhost");
-        const toolMatch = url.pathname.match(/^\/tools\/([a-z0-9-]+)\/?$/);
-        if (toolMatch && tools.some((tool) => tool.slug === toolMatch[1])) {
-          req.url = `/.omnitools/entries/${toolMatch[1]}/index.html${url.search}`;
-        } else if (/^\/u\/tools\/[0-9a-f-]+$/i.test(url.pathname)) {
-          req.url = `/u/tools/index.html${url.search}`;
-        } else if (/^\/admin\/?$/.test(url.pathname)) {
-          req.url = `/admin/index.html${url.search}`;
+        const normalized = url.pathname.replace(/\/+$/, "") || "/";
+
+        if (normalized === "/") {
+          req.url = `/.omnitools/routes/home/index.html${url.search}`;
+        } else if (normalized === "/zh") {
+          req.url = `/.omnitools/routes/zh-home/index.html${url.search}`;
+        } else {
+          const toolMatch = normalized.match(/^(\/zh)?\/tools\/([a-z0-9-]+)$/);
+          const pluginMatch = normalized.match(/^\/plugins\/([a-z0-9-]+)(?:\/index\.html)?$/);
+          if (toolMatch && tools.some(({ manifest }) => manifest.pluginId === toolMatch[2])) {
+            const prefix = toolMatch[1] ? "zh-tool" : "tool";
+            req.url = `/.omnitools/routes/${prefix}/${toolMatch[2]}/index.html${url.search}`;
+          } else if (
+            pluginMatch &&
+            tools.some(({ manifest }) => manifest.pluginId === pluginMatch[1])
+          ) {
+            req.url = `/.omnitools/plugin-entries/${pluginMatch[1]}/index.html${url.search}`;
+          }
         }
         next();
       });
+    },
+    async closeBundle() {
+      if (command !== "build") return;
+      const absoluteOut = path.resolve(ROOT, outDir);
+      const targets = htmlOutputTargets(tools);
+
+      for (const [inputKey, inputPath] of Object.entries(input)) {
+        const target = targets[inputKey];
+        if (!target) continue;
+        const source = path.join(absoluteOut, path.relative(ROOT, inputPath));
+        if (!fs.existsSync(source)) continue;
+        const destination = path.join(absoluteOut, target);
+        fs.mkdirSync(path.dirname(destination), { recursive: true });
+        fs.rmSync(destination, { force: true });
+        fs.renameSync(source, destination);
+      }
+      fs.rmSync(path.join(absoluteOut, ".omnitools"), { recursive: true, force: true });
+
+      copyDirectory(
+        path.join(ROOT, "packages", "host-protocol", "dist"),
+        path.join(absoluteOut, "protocol")
+      );
+      await buildPlugins(tools, outDir);
     }
   };
 }
 
-export default defineConfig(() => {
-  const singleTool = process.env.OMNITOOLS_SINGLE_TOOL;
-  const tools = discoverTools();
-  const generated = generatedToolEntries(tools);
-  const input: Record<string, string> = singleTool
-    ? { tool: generated[`tool-${singleTool}`] }
-    : {
-        home: path.join(ROOT, "index.html"),
-        userTools: path.join(ROOT, "u", "tools", "index.html"),
-        admin: path.join(ROOT, "admin", "index.html"),
-        ...generated
-      };
+export default defineConfig(({ command }) => {
+  const tools = ensureToolArtifacts();
+  const outDir = process.env.OMNITOOLS_OUT_DIR || "dist";
+  const input = generatedRouteEntries(tools);
+  const plugin = omniToolsPlugin({
+    command,
+    tools,
+    outDir,
+    input
+  });
 
   return {
-    base: singleTool ? "./" : "/",
-    plugins: [omniToolsPlugin(singleTool), react()],
+    base: "/",
+    plugins: [plugin, react()],
     server: {
       host: "0.0.0.0",
-      port: 5173,
-      proxy: {
-        "/api": {
-          target: process.env.VITE_API_PROXY_TARGET || "http://127.0.0.1:8080",
-          changeOrigin: true
-        }
-      }
+      port: 5173
     },
     build: {
-      outDir: singleTool ? `dist-single/${singleTool}` : "dist",
+      outDir,
       emptyOutDir: true,
+      assetsInlineLimit: 0,
+      modulePreload: { polyfill: false },
       rollupOptions: {
         input,
         output: {
@@ -103,6 +137,11 @@ export default defineConfig(() => {
     test: {
       environment: "jsdom",
       setupFiles: ["./src/test/setup.ts"],
+      include: [
+        "src/**/*.test.ts",
+        "packages/**/*.test.ts",
+        "fixtures/**/*.test.ts"
+      ],
       globals: true
     }
   };

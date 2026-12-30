@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.0.0",
+  "pluginId": "fixture-text-case",
+  "version": "1.0.0",
+  "entry": "/plugins/fixture-text-case/index.html",
+  "category": "data",
+  "tags": ["fixture", "case"],
+  "icon": "Wrench",
+  "featured": false,
+  "sortOrder": 999,
+  "capabilities": ["clipboard.write"],
+  "i18n": {
+    "en": {
+      "name": "Fixture Text Case",
+      "description": "CI-only fixture plugin that proves zero-host-edit extension.",
+      "help": "Choose uppercase or lowercase and inspect the local result."
+    },
+    "zh": {
+      "name": "Fixture 文本大小写",
+      "description": "仅用于 CI 的 fixture 插件，验证无需修改宿主即可扩展。",
+      "help": "选择大写或小写并查看本地结果。"
+    }
+  }
+}

@@ -1,7 +1,14 @@
 node_modules/
 dist/
 dist-single/
+dist-fixture/
 .omnitools/
+release/
+test-results/
+playwright-report/
 .vite/
 coverage/
 *.log
+public/tools.json
+public/sitemap.xml
+public/robots.txt

@@ -1,24 +1,38 @@
 {
   "name": "omni-tools",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
+    "predev": "npm run build:protocol",
     "dev": "vite",
+    "prebuild": "npm run build:protocol",
     "build": "vite build",
+    "build:protocol": "npm run --workspace @omnitools/host-protocol build && node scripts/copy-protocol.mjs",
+    "prebuild:tool": "npm run build:protocol",
     "build:tool": "node scripts/build-tool.mjs",
     "preview": "vite preview",
     "test": "vitest run",
+    "test:e2e": "npm run build && playwright test",
+    "pretypecheck": "npm run build:protocol",
     "typecheck": "tsc --noEmit",
-    "lint": "tsc --noEmit && node scripts/check-tools.mjs",
-    "tools:sync": "node scripts/sync-tools.mjs"
+    "lint": "npm run typecheck && node scripts/check-tools.mjs && node scripts/check-boundary.mjs",
+    "check:dco": "node scripts/check-dco.mjs",
+    "tools:sync": "node scripts/sync-tools.mjs",
+    "release": "npm run build && node scripts/release.mjs",
+    "verify:extension": "node scripts/verify-extension.mjs"
   },
   "dependencies": {
+    "@omnitools/host-protocol": "*",
     "lucide-react": "^0.468.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.1.0",
     "@types/node": "^22.10.5",
@@ -26,6 +40,7 @@
     "@types/react-dom": "^19.0.2",
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.20",
+    "esbuild": "^0.25.12",
     "jsdom": "^29.1.1",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.17",

@@ -2,9 +2,12 @@ English | [简体中文](README.zh-CN.md)
 
 # OmniTools
 
-OmniTools is a local-first collection of browser utilities built with Vite MPA, React, TypeScript, and Tailwind CSS. All tool calculations run in the browser. The Go service is only used for catalog metadata, authentication, stars, favorites, SEO configuration, and custom-tool moderation.
+OmniTools is a static, local-first collection of browser utilities built with
+Vite MPA, React, TypeScript, and Tailwind CSS. The public site has no backend
+dependency: every route is a real static page, and every tool runs in a
+strictly isolated sandboxed iframe.
 
-## Local development
+## Quick start
 
 Requirements: Node.js 22+.
 
@@ -13,42 +16,51 @@ npm ci
 npm run dev
 ```
 
-The frontend is fully usable without the Go backend. When `/api/v1/bootstrap` is unavailable, it loads the generated `public/tools.json` catalog and keeps stars, favorites, demo login, and custom template tools in `localStorage`.
-
-To run the connected stack with PostgreSQL and the sibling `omni-tools-server` checkout:
-
-```bash
-docker compose up --build
-```
-
-Open `http://localhost:8088`. Copy `.env.example` to `.env` and replace the development administrator password before exposing the stack.
-
-## Tool architecture
-
-Each tool is physically isolated under `src/tools/<slug>/` and contains:
-
-- `meta.json` — slug, category, tags, icon, localized name/description/help, and optional SEO.
-- `logic.ts` and `logic.test.ts` — pure browser-side logic and tests.
-- `Tool.tsx` — the React UI.
-- `messages.json` — tool-local English and Chinese UI strings.
-
-`scripts/tools.mjs` scans those directories. Vite uses the scan to generate the local catalog and one HTML/React entry per tool, so adding a tool never requires editing routes or the main build configuration.
+Production static output:
 
 ```bash
 npm run build
-npm run build:tool -- json-viewer
+npm run preview
 ```
 
-The full build writes semantic paths under `dist/tools/<slug>/`. A single-tool build writes a self-contained `dist-single/<slug>/index.html` plus hashed assets for incremental deployment.
+The build emits `dist/` with real directories for `/`, `/zh/`,
+`/tools/<pluginId>`, `/zh/tools/<pluginId>`, plugin documents under
+`/plugins/`, protocol schemas under `/protocol/`, `sitemap.xml`, and
+`robots.txt`. It can be deployed directly to a static host without rewrite
+rules or an application server.
 
-## Core behavior
+## Architecture
 
-- Home search, category filtering, favorites, and Star-descending order run against the in-memory catalog.
-- Catalogs above 500 tools progressively mount 24 cards at a time; the included 600-item test verifies this threshold.
-- Tool state is encoded into the `s` query parameter. Copy and social sharing use the current URL.
-- `/tools/<slug>` is reserved for system tools; `/u/tools/<uuid>` is reserved for user-created template tools.
-- Tool pages include return navigation, help, Star/favorite controls, and X/Telegram/Discord sharing.
-- Server metadata supplies SEO/Open Graph values, community links, and optional Umami configuration.
+- `src/tools/<pluginId>/` is a self-contained plugin: `manifest.json`, UI,
+  pure logic, tests, and localized messages.
+- `manifest.json` is the single source of identity, category, tags, icon,
+  capabilities, entry path, localized copy, and base order.
+- Plugins are untrusted code in `<iframe sandbox="allow-scripts">` with an
+  opaque origin and a content-hash CSP. Network access, host DOM, cookies,
+  storage, popups, forms, downloads, and top navigation are unavailable.
+- Only three host-mediated capabilities exist: `file.read`,
+  `clipboard.write`, and `download.create`. The host shows an explicit approval
+  tray and requires a user action before completing any request.
+- Input and output stay in memory. Only an explicit “Generate state link”
+  action writes a bounded, versioned payload to the URL fragment. Social links
+  always use the canonical tool URL.
+- The host exports framework-agnostic extension slots and DOM events. A private
+  embedding server can mount Custom Elements without importing host React code
+  or accessing plugin iframes.
+
+Read [the architecture](docs/architecture.md) and
+[plugin authoring guide](docs/plugin-authoring.md) for the full contract.
+
+## First-party tools
+
+The initial set contains six pure-browser utilities:
+
+- JSON Viewer & Formatter
+- URL Encoder & Decoder
+- Base64 String Converter
+- Text Hash Generator
+- UUID v4 Generator
+- Date & Timestamp Converter
 
 ## Verification
 
@@ -56,15 +68,33 @@ The full build writes semantic paths under `dist/tools/<slug>/`. A single-tool b
 npm run lint
 npm test
 npm run build
+npm run verify:extension
 npm run build:tool -- json-viewer
+npx playwright test
+npm run release
 ```
 
-The ready-to-enable GitHub Actions workflow is in `deploy/github-actions-ci.yml`.
-Copy it to `.github/workflows/ci.yml` from an account/token with `workflow`
-scope when enabling repository automation.
+`verify:extension` builds a CI-only fixture plugin without editing host route
+or build code. Playwright verifies real static routes, opaque-origin isolation,
+CSP/network blocking, explicit capability approval for file/clipboard/download,
+and explicit-only share state.
 
-See `deploy/nginx.conf` and `compose.yaml` for the production MPA fallback, API proxy, and local PostgreSQL stack.
+## Release and supply chain
 
-## License
+The reviewed tag workflow in `deploy/workflows/release.yml` is maintainer-only
+and publishes an immutable tarball with file manifest, SHA-256, CycloneDX SBOM,
+and build provenance. A maintainer with GitHub `workflow` scope enables it
+under `.github/workflows/`. Private deployments pin the version, address,
+digest, and hostProtocol major version; they never follow `latest`.
 
-GPL-3.0. The initial tool concepts migrate behavior from `it-tools` (GPL-3.0); retain upstream attribution when copying or adapting code.
+See [releasing](docs/releasing.md).
+
+## Contributing and license
+
+Contributions use GPL-3.0-or-later and require a DCO `Signed-off-by` trailer.
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+
+The initial tool behaviors are adapted from
+[it-tools](https://github.com/CorentinTh/it-tools), Copyright Corentin
+Thomasset and contributors, under GPL-3.0-or-later. Preserve upstream notices
+when adding migrated tools.

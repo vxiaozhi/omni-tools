@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://omnitools.dev/schemas/version-compatibility-1.json",
+  "title": "OmniTools compatibility rule",
+  "type": "object",
+  "required": ["hostProtocol", "manifestSchemaVersion", "shareStateSchemaVersion"],
+  "properties": {
+    "hostProtocol": { "type": "string", "pattern": "^1\\.\\d+\\.\\d+$" },
+    "manifestSchemaVersion": { "const": 1 },
+    "shareStateSchemaVersion": { "const": 1 }
+  }
+}

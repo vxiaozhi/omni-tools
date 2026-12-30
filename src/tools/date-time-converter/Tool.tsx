@@ -1,8 +1,8 @@
 import { useMemo } from "react";
 import messages from "./messages.json";
-import { useI18n } from "../../framework/i18n";
-import { useShareState } from "../../framework/share";
-import { ErrorNotice, Field } from "../../framework/ui-controls";
+import { usePluginLocale } from "../../plugin-runtime/context";
+import { usePluginShareState } from "../../plugin-runtime/share";
+import { ErrorNotice, Field } from "../../plugin-runtime/ui";
 import { convertDateTime } from "./logic";
 
 function ResultRow({ label, value }: { label: string; value: string | number }) {
@@ -15,9 +15,9 @@ function ResultRow({ label, value }: { label: string; value: string | number }) 
 }
 
 export default function DateTimeConverterTool() {
-  const { locale } = useI18n();
+  const locale = usePluginLocale();
   const copy = messages[locale];
-  const { state, setState } = useShareState({ input: "1700000000" });
+  const { state, setState } = usePluginShareState({ input: "1700000000" });
   const result = useMemo(() => convertDateTime(state.input), [state.input]);
   return (
     <div className="panel space-y-5 p-5">

@@ -2,53 +2,47 @@
 
 # OmniTools
 
-OmniTools 是一个采用 Vite MPA、React、TypeScript 和 Tailwind CSS 构建的本地优先浏览器工具集合。所有工具计算都在浏览器中完成。Go 服务仅用于目录元数据、身份验证、Star、收藏、SEO 配置和自定义工具审核。
+OmniTools 是一个基于 Vite 多页应用、React、TypeScript 与 Tailwind CSS 的纯静态、本地优先在线工具集合。公开站点不感知后端：所有页面都是真实静态路径，每个工具都运行在强制隔离的沙箱 iframe 中。
 
-## 本地开发
+## 快速开始
 
-环境要求：Node.js 22+。
+要求 Node.js 22+。
 
 ```bash
 npm ci
 npm run dev
 ```
 
-前端不启动 Go 后端也可以完整使用。当 `/api/v1/bootstrap` 不可用时，前端会加载生成的 `public/tools.json` 目录，并将 Star、收藏、演示登录态和自定义模板工具保存在 `localStorage` 中。
-
-如需连接 PostgreSQL 和同级的 `omni-tools-server` 代码目录运行完整服务栈：
-
-```bash
-docker compose up --build
-```
-
-打开 `http://localhost:8088`。在对外暴露服务之前，请将 `.env.example` 复制为 `.env`，并替换开发环境管理员密码。
-
-## 工具架构
-
-每个工具都物理隔离在 `src/tools/<slug>/` 下，并包含：
-
-- `meta.json` — slug、分类、标签、图标、本地化名称/描述/帮助，以及可选 SEO 信息。
-- `logic.ts` 和 `logic.test.ts` — 纯浏览器端逻辑及测试。
-- `Tool.tsx` — React 界面。
-- `messages.json` — 工具独立的英文和中文界面文案。
-
-`scripts/tools.mjs` 会扫描这些目录。Vite 根据扫描结果生成本地目录以及每个工具独立的 HTML/React 入口，因此新增工具无需修改路由或主构建配置。
+构建纯静态产物：
 
 ```bash
 npm run build
-npm run build:tool -- json-viewer
+npm run preview
 ```
 
-完整构建会在 `dist/tools/<slug>/` 下生成语义化路径。单工具构建会输出自包含的 `dist-single/<slug>/index.html` 和带哈希的资源文件，用于增量发布。
+`dist/` 会生成真实目录形式的 `/`、`/zh/`、`/tools/<pluginId>` 与
+`/zh/tools/<pluginId>`，并包含 `/plugins/` 沙箱入口、`/protocol/` 协议契约、
+`sitemap.xml` 和 `robots.txt`。产物可直接部署到静态主机，不需要 rewrite 规则或应用后端。
 
-## 核心行为
+## 架构
 
-- 首页搜索、分类筛选、收藏和按 Star 降序排序均基于内存中的工具目录。
-- 工具数量超过 500 个时，目录会按每批 24 张卡片渐进挂载；仓库内置的 600 条工具测试用于验证该阈值。
-- 工具状态会编码到 `s` 查询参数中；复制和社交分享使用当前 URL。
-- `/tools/<slug>` 专用于系统工具；`/u/tools/<uuid>` 专用于用户创建的模板工具。
-- 工具页包含返回导航、帮助、Star/收藏控制，以及 X、Telegram、Discord 分享入口。
-- 服务端元数据提供 SEO/Open Graph 信息、社区链接和可选的 Umami 配置。
+- `src/tools/<pluginId>/` 是自包含插件目录：`manifest.json`、界面、纯逻辑、测试与本地化文案。
+- `manifest.json` 是身份、分类、标签、图标、能力、入口、文案与基础排序的唯一事实源。
+- 插件作为不可信代码运行在 `<iframe sandbox="allow-scripts">` 中，使用 opaque origin 与基于脚本哈希的 CSP。插件无法访问网络、宿主 DOM、Cookie、持久存储，也不能弹窗、提交表单、下载或顶层导航。
+- 首版只提供三项宿主代理能力：`file.read`、`clipboard.write`、`download.create`。每项请求都会进入宿主授权面板，必须由用户显式操作后才能完成。
+- 输入与结果只保存在内存。只有用户点击“生成状态链接”时，才会把有大小限制、带版本号的数据写入 URL fragment；社交分享始终使用规范工具链接。
+- 宿主提供框架无关的插槽与 DOM 事件。私有部署可通过 Custom Elements 挂载增强功能，不导入公开前端 React 内部代码，也不能访问工具 iframe。
+
+完整契约见[架构说明](docs/architecture.md)、[插件开发指南](docs/plugin-authoring.md)与[发布说明](docs/releasing.md)（英文）。
+
+## 首批工具
+
+- JSON 查看与格式化
+- URL 编码与解码
+- Base64 字符串转换
+- 文本哈希生成器
+- UUID v4 生成器
+- 日期与时间戳转换
 
 ## 验证
 
@@ -56,14 +50,20 @@ npm run build:tool -- json-viewer
 npm run lint
 npm test
 npm run build
+npm run verify:extension
 npm run build:tool -- json-viewer
+npx playwright test
+npm run release
 ```
 
-可直接启用的 GitHub Actions 工作流位于 `deploy/github-actions-ci.yml`。
-启用仓库自动化时，请使用具备 `workflow` 权限的账号或 Token，将其复制到 `.github/workflows/ci.yml`。
+`verify:extension` 使用仅用于 CI 的 fixture 插件验证无需修改宿主路由或主构建代码即可增加插件。Playwright 验证真实静态路径、opaque origin 隔离、CSP/网络阻断、文件/剪贴板/下载的显式宿主授权，以及仅在显式操作后生成分享状态。
 
-生产环境的 MPA 回退、API 代理和本地 PostgreSQL 服务栈配置请参见 `deploy/nginx.conf` 与 `compose.yaml`。
+## 发布与供应链
 
-## 许可证
+维护者控制的 tag 工作流会生成不可变 tar 包、逐文件清单、SHA-256、CycloneDX SBOM 与构建来源记录。私有部署必须锁定版本、地址、摘要与 hostProtocol 主版本，不得跟随 `latest`。
 
-GPL-3.0。首批工具概念迁移自 `it-tools`（GPL-3.0）；复制或改编代码时请保留上游署名。
+## 贡献与许可
+
+项目采用 GPL-3.0-or-later，提交必须包含 DCO `Signed-off-by`。详见 [CONTRIBUTING.md](CONTRIBUTING.md) 与 [SECURITY.md](SECURITY.md)。
+
+首批工具行为迁移自 [it-tools](https://github.com/CorentinTh/it-tools)，版权归 Corentin Thomasset 及贡献者所有，并以 GPL-3.0-or-later 分发。新增迁移工具时必须保留上游声明。

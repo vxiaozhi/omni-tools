@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.0.0",
+  "pluginId": "uuid-generator",
+  "version": "1.0.0",
+  "entry": "/plugins/uuid-generator/index.html",
+  "category": "developer",
+  "tags": ["uuid", "guid", "random"],
+  "icon": "Fingerprint",
+  "featured": false,
+  "sortOrder": 50,
+  "capabilities": ["clipboard.write", "download.create"],
+  "i18n": {
+    "en": {
+      "name": "UUID v4 Generator",
+      "description": "Generate cryptographically random UUID v4 values in batches.",
+      "help": "Choose between 1 and 100 UUIDs. Values use the browser's cryptographic randomUUID implementation and are regenerated on demand."
+    },
+    "zh": {
+      "name": "UUID v4 生成器",
+      "description": "批量生成基于密码学随机数的 UUID v4。",
+      "help": "可一次生成 1 至 100 个 UUID，使用浏览器加密安全的 randomUUID 实现，并在需要时重新生成。"
+    }
+  }
+}

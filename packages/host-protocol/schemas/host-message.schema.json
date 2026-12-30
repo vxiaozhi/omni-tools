@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://omnitools.dev/schemas/host-message-1.json",
+  "title": "OmniTools host/plugin message",
+  "type": "object",
+  "required": ["protocol", "version", "pluginId", "type"],
+  "properties": {
+    "protocol": { "const": "omnitools-host" },
+    "version": { "type": "string", "pattern": "^1\\." },
+    "pluginId": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "channel": { "type": "string", "minLength": 24 },
+    "type": {
+      "enum": [
+        "plugin.ready",
+        "host.hello",
+        "plugin.initialized",
+        "capability.request",
+        "capability.result",
+        "share.request",
+        "share.result"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "type": { "const": "plugin.ready" } } },
+      "then": { "not": { "required": ["channel"] } }
+    },
+    {
+      "if": { "properties": { "type": { "const": "host.hello" } } },
+      "then": { "required": ["channel", "locale", "initialState", "capabilities"] }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": { "enum": ["plugin.initialized", "capability.request", "capability.result", "share.request", "share.result"] }
+        }
+      },
+      "then": { "required": ["channel"] }
+    }
+  ]
+}

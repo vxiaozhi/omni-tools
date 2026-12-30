@@ -1,0 +1,4 @@
+{
+  "en": { "input": "Input", "upper": "Uppercase", "lower": "Lowercase", "result": "Result", "copy": "Copy" },
+  "zh": { "input": "输入", "upper": "转大写", "lower": "转小写", "result": "结果", "copy": "复制" }
+}

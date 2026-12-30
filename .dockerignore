@@ -1,9 +1,16 @@
 node_modules
 dist
 dist-single
+dist-fixture
+release
+test-results
+playwright-report
 .omnitools
 .git
 .github
 coverage
 *.log
 *.png
+public/tools.json
+public/sitemap.xml
+public/robots.txt
