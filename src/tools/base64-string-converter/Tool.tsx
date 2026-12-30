@@ -1,14 +1,14 @@
 import { useMemo } from "react";
 import messages from "./messages.json";
-import { useI18n } from "../../framework/i18n";
-import { useShareState } from "../../framework/share";
-import { CopyButton, ErrorNotice, Field } from "../../framework/ui-controls";
+import { usePluginLocale } from "../../plugin-runtime/context";
+import { usePluginShareState } from "../../plugin-runtime/share";
+import { CopyButton, DownloadButton, ErrorNotice, Field } from "../../plugin-runtime/ui";
 import { transformBase64, type Base64Mode } from "./logic";
 
 export default function Base64Tool() {
-  const { locale } = useI18n();
+  const locale = usePluginLocale();
   const copy = messages[locale];
-  const { state, setState } = useShareState<{ input: string; mode: Base64Mode }>({
+  const { state, setState } = usePluginShareState<{ input: string; mode: Base64Mode }>({
     input: "OmniTools 本地计算",
     mode: "encode"
   });
@@ -33,7 +33,16 @@ export default function Base64Tool() {
         </div>
         <div className="flex items-center justify-between">
           <h2 className="font-bold">{copy.result}</h2>
-          {result.ok ? <CopyButton value={result.value} label={copy.copy} /> : null}
+          {result.ok ? (
+            <div className="flex flex-wrap gap-2">
+              <CopyButton value={result.value} label={copy.copy} />
+              <DownloadButton
+                value={result.value}
+                filename={`omnitools-base64-${state.mode}.txt`}
+                label={copy.download}
+              />
+            </div>
+          ) : null}
         </div>
         {result.ok ? (
           <pre className="min-h-56 overflow-auto whitespace-pre-wrap break-all rounded-2xl border border-slate-200 bg-slate-50 p-4 font-mono text-sm">

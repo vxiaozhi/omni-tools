@@ -1,7 +1,13 @@
 /// <reference types="vite/client" />
 
 declare module "virtual:tools-manifest" {
-  import type { CatalogTool } from "./framework/types";
-  const tools: CatalogTool[];
-  export default tools;
+  import type { CatalogPlugin } from "@omnitools/host-protocol";
+  const plugins: CatalogPlugin[];
+  export default plugins;
+}
+
+declare module "virtual:plugin-catalog" {
+  import type { CatalogPlugin } from "@omnitools/host-protocol";
+  const plugins: CatalogPlugin[];
+  export default plugins;
 }

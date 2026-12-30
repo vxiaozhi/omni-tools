@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
 import messages from "./messages.json";
-import { useI18n } from "../../framework/i18n";
-import { useShareState } from "../../framework/share";
-import { CopyButton, ErrorNotice, Field } from "../../framework/ui-controls";
+import { usePluginLocale } from "../../plugin-runtime/context";
+import { usePluginShareState } from "../../plugin-runtime/share";
+import { CopyButton, ErrorNotice, Field, LoadFileButton } from "../../plugin-runtime/ui";
 import { hashText, type HashAlgorithm } from "./logic";
 
 export default function HashTextTool() {
-  const { locale } = useI18n();
+  const locale = usePluginLocale();
   const copy = messages[locale];
-  const { state, setState } = useShareState({ input: "OmniTools", algorithm: "SHA-256" as HashAlgorithm });
+  const { state, setState } = usePluginShareState({ input: "OmniTools", algorithm: "SHA-256" as HashAlgorithm });
   const [digest, setDigest] = useState("");
   const [error, setError] = useState<string | null>(null);
 
@@ -30,13 +30,19 @@ export default function HashTextTool() {
   return (
     <div className="panel space-y-5 p-5">
       <div className="grid grid-cols-1 gap-4 md:grid-cols-[1fr_200px]">
-        <Field label={copy.input}>
-          <textarea
-            className="field min-h-32 font-mono"
-            value={state.input}
-            onChange={(event) => setState({ ...state, input: event.target.value })}
+        <div className="space-y-2">
+          <Field label={copy.input}>
+            <textarea
+              className="field min-h-32 font-mono"
+              value={state.input}
+              onChange={(event) => setState({ ...state, input: event.target.value })}
+            />
+          </Field>
+          <LoadFileButton
+            label={copy.loadFile}
+            onText={(input) => setState({ ...state, input })}
           />
-        </Field>
+        </div>
         <Field label={copy.algorithm}>
           <select
             className="field"

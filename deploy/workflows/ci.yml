@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Verify DCO sign-off and license
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: npm run check:dco
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: node scripts/check-boundary.mjs
+      - run: npm run verify:extension
+      - run: npm run build:tool -- json-viewer
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+      - run: npm run release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: omnitools-frontend-release
+          path: release/
+          if-no-files-found: error

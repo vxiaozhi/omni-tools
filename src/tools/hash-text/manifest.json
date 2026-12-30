@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.0.0",
+  "pluginId": "hash-text",
+  "version": "1.0.0",
+  "entry": "/plugins/hash-text/index.html",
+  "category": "crypto",
+  "tags": ["hash", "sha256", "sha512", "security"],
+  "icon": "Hash",
+  "featured": false,
+  "sortOrder": 40,
+  "capabilities": ["file.read", "clipboard.write"],
+  "i18n": {
+    "en": {
+      "name": "Text Hash Generator",
+      "description": "Generate SHA-1, SHA-256, and SHA-512 digests with Web Crypto.",
+      "help": "Enter text and choose a digest algorithm. Hashing is performed by the browser's Web Crypto API and never sent to a server."
+    },
+    "zh": {
+      "name": "文本哈希生成器",
+      "description": "使用 Web Crypto 生成 SHA-1、SHA-256 和 SHA-512 摘要。",
+      "help": "输入文本并选择摘要算法。计算完全由浏览器 Web Crypto API 完成，不会发送到服务器。"
+    }
+  }
+}

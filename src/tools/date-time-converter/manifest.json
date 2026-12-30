@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.0.0",
+  "pluginId": "date-time-converter",
+  "version": "1.0.0",
+  "entry": "/plugins/date-time-converter/index.html",
+  "category": "time",
+  "tags": ["timestamp", "date", "iso", "epoch"],
+  "icon": "Clock3",
+  "featured": false,
+  "sortOrder": 60,
+  "capabilities": ["clipboard.write"],
+  "i18n": {
+    "en": {
+      "name": "Date & Timestamp Converter",
+      "description": "Convert Unix seconds, milliseconds, ISO dates, and local time.",
+      "help": "Enter a Unix timestamp (10 digits for seconds or 13 for milliseconds) or an ISO/date string. All conversions run locally using your browser timezone."
+    },
+    "zh": {
+      "name": "日期与时间戳转换",
+      "description": "转换 Unix 秒、毫秒、ISO 日期和本地时间。",
+      "help": "输入 Unix 时间戳（10 位为秒，13 位为毫秒）或 ISO/日期字符串。转换使用浏览器本地时区完成。"
+    }
+  }
+}

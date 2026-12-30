@@ -1,14 +1,14 @@
 import { useMemo } from "react";
 import messages from "./messages.json";
-import { useI18n } from "../../framework/i18n";
-import { useShareState } from "../../framework/share";
-import { CopyButton, ErrorNotice, Field } from "../../framework/ui-controls";
+import { usePluginLocale } from "../../plugin-runtime/context";
+import { usePluginShareState } from "../../plugin-runtime/share";
+import { CopyButton, DownloadButton, ErrorNotice, Field, LoadFileButton } from "../../plugin-runtime/ui";
 import { transformJson, type JsonMode } from "./logic";
 
 export default function JsonViewerTool() {
-  const { locale } = useI18n();
+  const locale = usePluginLocale();
   const copy = messages[locale];
-  const { state, setState } = useShareState<{ input: string; mode: JsonMode; indent: number }>({
+  const { state, setState } = usePluginShareState<{ input: string; mode: JsonMode; indent: number }>({
     input: "{\"hello\":\"world\",\"local\":true}",
     mode: "format",
     indent: 2
@@ -56,6 +56,11 @@ export default function JsonViewerTool() {
               </select>
             </Field>
           ) : null}
+          <LoadFileButton
+            label={copy.loadFile}
+            accept="application/json,.json,text/plain"
+            onText={(input) => setState({ ...state, input })}
+          />
           <button type="button" className="button-secondary self-end" onClick={() => setState({ ...state, input: "" })}>
             {copy.clear}
           </button>
@@ -64,7 +69,17 @@ export default function JsonViewerTool() {
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="font-bold">{copy.output}</h2>
-          {result.ok ? <CopyButton value={result.value} label={copy.copy} /> : null}
+          {result.ok ? (
+            <div className="flex flex-wrap gap-2">
+              <CopyButton value={result.value} label={copy.copy} />
+              <DownloadButton
+                value={result.value}
+                filename={`omnitools-${state.mode}.json`}
+                label={copy.download}
+                mimeType="application/json"
+              />
+            </div>
+          ) : null}
         </div>
         {result.ok ? (
           <>

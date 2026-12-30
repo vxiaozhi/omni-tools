@@ -1,14 +1,14 @@
 import { useMemo } from "react";
 import messages from "./messages.json";
-import { useI18n } from "../../framework/i18n";
-import { useShareState } from "../../framework/share";
-import { CopyButton, ErrorNotice, Field } from "../../framework/ui-controls";
+import { usePluginLocale } from "../../plugin-runtime/context";
+import { usePluginShareState } from "../../plugin-runtime/share";
+import { CopyButton, ErrorNotice, Field } from "../../plugin-runtime/ui";
 import { transformUrl, type UrlMode } from "./logic";
 
 export default function UrlEncoderTool() {
-  const { locale } = useI18n();
+  const locale = usePluginLocale();
   const copy = messages[locale];
-  const { state, setState } = useShareState<{ input: string; mode: UrlMode }>({
+  const { state, setState } = usePluginShareState<{ input: string; mode: UrlMode }>({
     input: "hello world / 你好",
     mode: "encode"
   });

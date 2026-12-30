@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://omnitools.dev/schemas/capabilities-1.json",
+  "title": "OmniTools host capability contract",
+  "type": "object",
+  "required": ["capability", "payload"],
+  "properties": {
+    "capability": {
+      "enum": ["file.read", "clipboard.write", "download.create"]
+    },
+    "payload": {
+      "type": "object"
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "capability": { "const": "file.read" },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "accept": { "type": "string" },
+            "label": { "type": "string" }
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "capability": { "const": "clipboard.write" },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["text"],
+          "properties": {
+            "text": { "type": "string", "maxLength": 262144 },
+            "label": { "type": "string" }
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "capability": { "const": "download.create" },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["filename", "text"],
+          "properties": {
+            "filename": { "type": "string", "pattern": "^[A-Za-z0-9._-]{1,160}$" },
+            "text": { "type": "string", "maxLength": 5242880 },
+            "mimeType": { "type": "string" },
+            "label": { "type": "string", "maxLength": 120 }
+          }
+        }
+      }
+    }
+  ]
+}

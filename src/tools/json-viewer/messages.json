@@ -7,6 +7,8 @@
     "indent": "Indent",
     "clear": "Clear",
     "copy": "Copy output",
+    "download": "Download JSON",
+    "loadFile": "Load JSON file",
     "valid": "Valid JSON"
   },
   "zh": {
@@ -17,6 +19,8 @@
     "indent": "缩进",
     "clear": "清空",
     "copy": "复制结果",
+    "download": "下载 JSON",
+    "loadFile": "载入 JSON 文件",
     "valid": "JSON 有效"
   }
 }

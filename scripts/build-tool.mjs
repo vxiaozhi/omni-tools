@@ -1,20 +1,21 @@
-import { spawnSync } from "node:child_process";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
-import { discoverTools } from "./tools.mjs";
+import { discoverTools, ensureToolArtifacts, ROOT } from "./tools.mjs";
+import { buildPlugins } from "./plugin-builder.mjs";
 
-const slug = process.argv[2];
-const tools = discoverTools();
-if (!slug || !tools.some((tool) => tool.slug === slug)) {
-  console.error(`Usage: npm run build:tool -- <slug>\nAvailable: ${tools.map((tool) => tool.slug).join(", ")}`);
+const pluginId = process.argv[2];
+const tools = ensureToolArtifacts();
+const selected = tools.find((tool) => tool.manifest.pluginId === pluginId);
+if (!pluginId || !selected) {
+  console.error(
+    `Usage: npm run build:tool -- <pluginId>\nAvailable: ${tools
+      .map((tool) => tool.manifest.pluginId)
+      .join(", ")}`
+  );
   process.exit(1);
 }
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const viteBin = path.join(root, "node_modules", "vite", "bin", "vite.js");
-const result = spawnSync(process.execPath, [viteBin, "build"], {
-  cwd: root,
-  stdio: "inherit",
-  env: { ...process.env, OMNITOOLS_SINGLE_TOOL: slug }
-});
-process.exit(result.status ?? 1);
+const outDir = path.join("dist-single", pluginId);
+await buildPlugins([selected], outDir);
+console.log(
+  `Built ${pluginId} incrementally at ${path.relative(ROOT, path.join(ROOT, outDir, "plugins", pluginId, "index.html"))}`
+);
