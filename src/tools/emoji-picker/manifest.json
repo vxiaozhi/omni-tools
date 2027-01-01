@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "emoji-picker",
+  "version": "1.0.0",
+  "entry": "/plugins/emoji-picker/index.html",
+  "category": "text",
+  "tags": [
+    "text",
+    "emoji",
+    "picker"
+  ],
+  "icon": "Wrench",
+  "featured": false,
+  "sortOrder": 930,
+  "capabilities": [
+    "clipboard.write"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Emoji picker",
+      "description": "Copy and paste emojis easily and get the unicode and code points value of each emoji.",
+      "help": "Copy and paste emojis easily and get the unicode and code points value of each emoji. All processing stays in this browser sandbox."
+    },
+    "zh": {
+      "name": "Emoji 选择器",
+      "description": "轻松复制和粘贴Emoji表情符号，并获得每个表情符号的unicode和code points值.",
+      "help": "轻松复制和粘贴Emoji表情符号，并获得每个表情符号的unicode和code points值. 所有处理均在当前浏览器沙箱内完成。"
+    }
+  }
+}

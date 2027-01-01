@@ -16,13 +16,25 @@ import { canonicalUrl, encodeShareState } from "./runtime";
 
 const MAX_CLIPBOARD_BYTES = 256 * 1024;
 const MAX_DOWNLOAD_BYTES = 5 * 1024 * 1024;
+const MAX_BASE64_DOWNLOAD_BYTES = 10 * 1024 * 1024;
 const MAX_FILE_BYTES = 2 * 1024 * 1024;
+const MAX_BINARY_FILE_BYTES = 10 * 1024 * 1024;
+const MAX_CAMERA_RECORDING_MS = 5 * 60 * 1000;
+const MAX_CAMERA_RECORDING_BYTES = 25 * 1024 * 1024;
+const MAX_CAMERA_IMAGE_BYTES = 8 * 1024 * 1024;
+const MAX_CAMERA_CAPTURE_EDGE = 1920;
+const MAX_CAMERA_CLIPS = 8;
 const SAFE_MIME_TYPES = new Set([
   "text/plain",
   "application/json",
   "text/csv",
   "text/markdown",
-  "application/octet-stream"
+  "application/octet-stream",
+  "application/pdf",
+  "image/png",
+  "image/jpeg",
+  "image/svg+xml",
+  "video/webm"
 ]);
 
 interface PendingCapability {
@@ -58,6 +70,28 @@ function utf8Size(value: string): number {
   return new TextEncoder().encode(value).byteLength;
 }
 
+function bytesToBase64(bytes: Uint8Array): string {
+  let binary = "";
+  for (let index = 0; index < bytes.length; index += 0x8000) {
+    binary += String.fromCharCode(...bytes.subarray(index, index + 0x8000));
+  }
+  return btoa(binary);
+}
+
+function base64ToBytes(value: string): Uint8Array {
+  const binary = atob(value);
+  return Uint8Array.from(binary, (char) => char.charCodeAt(0));
+}
+
+function isValidBase64(value: string): boolean {
+  const compact = value.replace(/\s+/g, "");
+  return (
+    compact.length % 4 !== 1 &&
+    /^[A-Za-z0-9+/]*={0,2}$/.test(compact) &&
+    compact.length <= Math.ceil((MAX_BASE64_DOWNLOAD_BYTES * 4) / 3) + 4
+  );
+}
+
 function validateCapabilityPayload(
   capability: Capability,
   payload: unknown
@@ -76,13 +110,16 @@ function validateCapabilityPayload(
   }
 
   if (capability === "download.create") {
+    const hasText = typeof payload.text === "string";
+    const hasBase64 = typeof payload.base64 === "string";
     if (
       typeof payload.filename !== "string" ||
       !/^[A-Za-z0-9._-]{1,160}$/.test(payload.filename) ||
       payload.filename === "." ||
       payload.filename === ".." ||
-      typeof payload.text !== "string" ||
-      utf8Size(payload.text) > MAX_DOWNLOAD_BYTES
+      hasText === hasBase64 ||
+      (hasText && utf8Size(payload.text as string) > MAX_DOWNLOAD_BYTES) ||
+      (hasBase64 && !isValidBase64(payload.base64 as string))
     ) {
       return { ok: false, error: "Download payload is invalid or too large" };
     }
@@ -90,14 +127,16 @@ function validateCapabilityPayload(
       typeof payload.mimeType === "string" && SAFE_MIME_TYPES.has(payload.mimeType)
         ? payload.mimeType
         : "text/plain";
+    const validated: { filename: string; text?: string; base64?: string; mimeType: string; label: string } = {
+      filename: payload.filename,
+      mimeType,
+      label
+    };
+    if (hasText) validated.text = payload.text as string;
+    else validated.base64 = payload.base64 as string;
     return {
       ok: true,
-      payload: {
-        filename: payload.filename,
-        text: payload.text,
-        mimeType,
-        label
-      },
+      payload: validated,
       label
     };
   }
@@ -105,10 +144,352 @@ function validateCapabilityPayload(
   if (capability === "file.read") {
     const accept =
       typeof payload.accept === "string" ? payload.accept.trim().slice(0, 160) : "";
-    return { ok: true, payload: { accept, label }, label };
+    const mode = payload.mode === "base64" ? "base64" : "text";
+    return { ok: true, payload: { accept, mode, label }, label };
+  }
+
+  if (capability === "camera.record") {
+    return { ok: true, payload: { label }, label };
   }
 
   return { ok: false, error: "Unsupported capability" };
+}
+
+function CameraRecorderPanel({
+  request,
+  onDecision
+}: {
+  request: PendingCapability;
+  onDecision: (
+    request: PendingCapability,
+    result: { ok: true; data: unknown } | { ok: false; error: string }
+  ) => void;
+}) {
+  const { t } = useI18n();
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const recorderRef = useRef<MediaRecorder | null>(null);
+  const chunksRef = useRef<Blob[]>([]);
+  const recordingBytesRef = useRef(0);
+  const recordingTimerRef = useRef<number | null>(null);
+  const clipUrlsRef = useRef<string[]>([]);
+  const [state, setState] = useState<
+    "idle" | "requesting" | "ready" | "recording" | "paused" | "error"
+  >("idle");
+  const [error, setError] = useState("");
+  const [clips, setClips] = useState<Array<{ kind: "image" | "video"; url: string; name: string }>>([]);
+
+  const clearRecordingTimer = () => {
+    if (recordingTimerRef.current !== null) {
+      window.clearTimeout(recordingTimerRef.current);
+      recordingTimerRef.current = null;
+    }
+  };
+
+  const prependClip = (clip: { kind: "image" | "video"; url: string; name: string }) => {
+    setClips((current) => {
+      const next = [clip, ...current];
+      for (const removed of next.slice(MAX_CAMERA_CLIPS)) {
+        if (removed.url.startsWith("blob:")) URL.revokeObjectURL(removed.url);
+      }
+      return next.slice(0, MAX_CAMERA_CLIPS);
+    });
+  };
+
+  const release = () => {
+    clearRecordingTimer();
+    if (recorderRef.current && recorderRef.current.state !== "inactive") {
+      recorderRef.current.onstop = null;
+      recorderRef.current.stop();
+    }
+    recorderRef.current = null;
+    chunksRef.current = [];
+    recordingBytesRef.current = 0;
+    streamRef.current?.getTracks().forEach((track) => track.stop());
+    streamRef.current = null;
+  };
+
+  useEffect(
+    () => () => {
+      release();
+      clipUrlsRef.current.forEach((url) => URL.revokeObjectURL(url));
+    },
+    []
+  );
+
+  useEffect(() => {
+    if (
+      (state === "ready" || state === "recording" || state === "paused") &&
+      videoRef.current &&
+      streamRef.current
+    ) {
+      videoRef.current.srcObject = streamRef.current;
+      void videoRef.current.play().catch(() => undefined);
+    }
+  }, [state]);
+
+  const startCamera = async () => {
+    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
+      setError(t("cameraUnsupported"));
+      setState("error");
+      return;
+    }
+    setError("");
+    setState("requesting");
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+      streamRef.current = stream;
+      setState("ready");
+    } catch {
+      setError(t("cameraPermissionDenied"));
+      setState("error");
+    }
+  };
+
+  const startRecording = () => {
+    const stream = streamRef.current;
+    if (!stream || typeof MediaRecorder === "undefined") {
+      setError(t("cameraUnsupported"));
+      return;
+    }
+    try {
+      const mimeType = MediaRecorder.isTypeSupported("video/webm") ? "video/webm" : "";
+      const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+      chunksRef.current = [];
+      recordingBytesRef.current = 0;
+      recorder.ondataavailable = (event) => {
+        if (event.data.size <= 0) return;
+        if (recordingBytesRef.current + event.data.size > MAX_CAMERA_RECORDING_BYTES) {
+          setError(t("cameraRecordingLimitReached"));
+          if (recorder.state !== "inactive") recorder.stop();
+          return;
+        }
+        recordingBytesRef.current += event.data.size;
+        chunksRef.current.push(event.data);
+      };
+      recorder.onstop = () => {
+        clearRecordingTimer();
+        if (recorderRef.current === recorder) recorderRef.current = null;
+        const chunks = chunksRef.current;
+        chunksRef.current = [];
+        recordingBytesRef.current = 0;
+        if (chunks.length === 0) {
+          setState("ready");
+          return;
+        }
+        const blob = new Blob(chunks, { type: recorder.mimeType || "video/webm" });
+        if (blob.size > MAX_CAMERA_RECORDING_BYTES) {
+          setError(t("cameraRecordingLimitReached"));
+          setState("ready");
+          return;
+        }
+        const url = URL.createObjectURL(blob);
+        clipUrlsRef.current.push(url);
+        prependClip(
+          { kind: "video" as const, url, name: `camera-${Date.now()}.webm` },
+        );
+        setState("ready");
+      };
+      recorder.start();
+      recorderRef.current = recorder;
+      clearRecordingTimer();
+      recordingTimerRef.current = window.setTimeout(() => {
+        if (recorder.state !== "inactive") {
+          setError(t("cameraRecordingLimitReached"));
+          recorder.stop();
+        }
+      }, MAX_CAMERA_RECORDING_MS);
+      setError("");
+      setState("recording");
+    } catch {
+      setError(t("cameraRecordFailed"));
+      setState("ready");
+    }
+  };
+
+  const stopRecording = () => {
+    clearRecordingTimer();
+    if (recorderRef.current && recorderRef.current.state !== "inactive") {
+      recorderRef.current.stop();
+    }
+    recorderRef.current = null;
+    setState("ready");
+  };
+
+  const pauseRecording = () => {
+    if (recorderRef.current?.state === "recording") {
+      recorderRef.current.pause();
+      setState("paused");
+    }
+  };
+
+  const resumeRecording = () => {
+    if (recorderRef.current?.state === "paused") {
+      recorderRef.current.resume();
+      setState("recording");
+    }
+  };
+
+  const takeScreenshot = () => {
+    const video = videoRef.current;
+    if (!video || !video.videoWidth || !video.videoHeight) return;
+    const scale = Math.min(1, MAX_CAMERA_CAPTURE_EDGE / Math.max(video.videoWidth, video.videoHeight));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(video.videoWidth * scale));
+    canvas.height = Math.max(1, Math.round(video.videoHeight * scale));
+    const context = canvas.getContext("2d");
+    if (!context) return;
+    context.drawImage(video, 0, 0, canvas.width, canvas.height);
+    const url = canvas.toDataURL("image/png");
+    if (url.length > Math.ceil((MAX_CAMERA_IMAGE_BYTES * 4) / 3)) {
+      setError(t("cameraCaptureTooLarge"));
+      return;
+    }
+    prependClip(
+      { kind: "image" as const, url, name: `screenshot-${Date.now()}.png` },
+    );
+  };
+
+  const downloadClip = (clip: { url: string; name: string }) => {
+    const anchor = document.createElement("a");
+    anchor.href = clip.url;
+    anchor.download = clip.name;
+    anchor.rel = "noopener";
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+  };
+
+  const removeClip = (index: number) => {
+    setClips((current) => {
+      const clip = current[index];
+      if (clip?.url.startsWith("blob:")) URL.revokeObjectURL(clip.url);
+      return current.filter((_, itemIndex) => itemIndex !== index);
+    });
+  };
+
+  const finish = (approved: boolean) => {
+    release();
+    clipUrlsRef.current.forEach((url) => URL.revokeObjectURL(url));
+    clipUrlsRef.current = [];
+    if (approved) {
+      onDecision(request, { ok: true, data: { closed: true } });
+    } else {
+      onDecision(request, { ok: false, error: t("capabilityDenied") });
+    }
+  };
+
+  const active = state === "ready" || state === "recording" || state === "paused";
+
+  return (
+    <div
+      className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 shadow-sm"
+      data-capability-tray="camera.record"
+    >
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <p className="font-bold">{request.label || t("cameraRecorderTitle")}</p>
+          <p className="mt-1 text-amber-900">{t("cameraRecorderHint")}</p>
+        </div>
+        <button
+          type="button"
+          className="button-secondary !border-amber-300 !bg-white !text-amber-900"
+          onClick={() => finish(false)}
+        >
+          {t("deny")}
+        </button>
+      </div>
+
+      {error ? (
+        <p role="alert" className="mt-3 rounded-xl bg-rose-50 px-3 py-2 text-rose-700">
+          {error}
+        </p>
+      ) : null}
+
+      {state === "idle" || state === "error" ? (
+        <div className="mt-3 flex flex-wrap gap-2">
+          <button
+            type="button"
+            className="button-primary !bg-amber-600 !text-white hover:!bg-amber-700"
+            onClick={() => void startCamera()}
+          >
+            {t("allowCamera")}
+          </button>
+        </div>
+      ) : null}
+
+      {state === "requesting" ? <p className="mt-3 text-amber-900">{t("requestingCamera")}</p> : null}
+
+      <video
+        ref={videoRef}
+        autoPlay
+        muted
+        playsInline
+        controls
+        className={`mt-3 w-full rounded-xl bg-black ${active ? "block" : "hidden"}`}
+      />
+
+      {active ? (
+        <div className="mt-3 flex flex-wrap gap-2">
+          {state === "ready" ? (
+            <button
+              type="button"
+              className="button-primary !bg-amber-600 !text-white hover:!bg-amber-700"
+              onClick={startRecording}
+            >
+              {t("cameraStartRecording")}
+            </button>
+          ) : null}
+          {state === "recording" ? (
+            <button type="button" className="button-secondary" onClick={pauseRecording}>
+              {t("cameraPause")}
+            </button>
+          ) : null}
+          {state === "paused" ? (
+            <button type="button" className="button-secondary" onClick={resumeRecording}>
+              {t("cameraResume")}
+            </button>
+          ) : null}
+          {state === "recording" || state === "paused" ? (
+            <button type="button" className="button-secondary" onClick={stopRecording}>
+              {t("cameraStop")}
+            </button>
+          ) : null}
+          <button type="button" className="button-secondary" onClick={takeScreenshot}>
+            {t("cameraScreenshot")}
+          </button>
+          <button type="button" className="button-secondary" onClick={() => finish(true)}>
+            {t("cameraClose")}
+          </button>
+        </div>
+      ) : null}
+
+      {clips.length ? (
+        <div className="mt-4 space-y-2">
+          <p className="font-semibold">{t("cameraRecordings")}</p>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {clips.map((clip, index) => (
+              <div key={`${clip.url}-${index}`} className="rounded-xl bg-white p-3 shadow-sm">
+                {clip.kind === "image" ? (
+                  <img src={clip.url} alt={clip.name} className="max-h-48 w-full rounded-lg object-contain" />
+                ) : (
+                  <video src={clip.url} controls className="max-h-48 w-full rounded-lg bg-black" />
+                )}
+                <div className="mt-2 flex gap-2">
+                  <button type="button" className="button-secondary !px-2 !py-1" onClick={() => downloadClip(clip)}>
+                    {t("cameraDownload")}
+                  </button>
+                  <button type="button" className="button-secondary !px-2 !py-1" onClick={() => removeClip(index)}>
+                    {t("cameraDelete")}
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
 }
 
 function CapabilityTray({
@@ -128,16 +509,29 @@ function CapabilityTray({
 
   const decideFile = async (request: PendingCapability, file: File | null) => {
     if (!file) return;
-    if (file.size > MAX_FILE_BYTES) {
-      onDecision(request, { ok: false, error: t("fileTooLarge") });
+    const payload = request.payload as { mode?: "text" | "base64" };
+    const binary = payload.mode === "base64";
+    if (file.size > (binary ? MAX_BINARY_FILE_BYTES : MAX_FILE_BYTES)) {
+      onDecision(request, {
+        ok: false,
+        error: t(binary ? "binaryFileTooLarge" : "fileTooLarge")
+      });
       return;
     }
     try {
-      const text = await file.text();
-      onDecision(request, {
-        ok: true,
-        data: { name: file.name, type: file.type, size: file.size, text }
-      });
+      if (binary) {
+        const bytes = new Uint8Array(await file.arrayBuffer());
+        onDecision(request, {
+          ok: true,
+          data: { name: file.name, type: file.type, size: file.size, base64: bytesToBase64(bytes) }
+        });
+      } else {
+        const text = await file.text();
+        onDecision(request, {
+          ok: true,
+          data: { name: file.name, type: file.type, size: file.size, text }
+        });
+      }
     } catch {
       onDecision(request, { ok: false, error: "Unable to read the selected file" });
     }
@@ -155,8 +549,19 @@ function CapabilityTray({
 
   const decideDownload = (request: PendingCapability) => {
     try {
-      const payload = request.payload as { filename: string; text: string; mimeType?: string };
-      const blob = new Blob([payload.text], { type: payload.mimeType ?? "text/plain" });
+      const payload = request.payload as {
+        filename: string;
+        text?: string;
+        base64?: string;
+        mimeType?: string;
+      };
+      const bytes = payload.base64 !== undefined ? base64ToBytes(payload.base64) : null;
+      const blob = bytes
+        ? new Blob(
+            [bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer],
+            { type: payload.mimeType ?? "application/octet-stream" }
+          )
+        : new Blob([payload.text ?? ""], { type: payload.mimeType ?? "text/plain" });
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement("a");
       anchor.href = url;
@@ -168,7 +573,10 @@ function CapabilityTray({
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
       onDecision(request, {
         ok: true,
-        data: { filename: payload.filename, bytes: utf8Size(payload.text) }
+        data: {
+          filename: payload.filename,
+          bytes: bytes ? bytes.byteLength : utf8Size(payload.text ?? "")
+        }
       });
     } catch {
       onDecision(request, { ok: false, error: t("downloadFailed") });
@@ -178,7 +586,20 @@ function CapabilityTray({
   return (
     <section className="mt-4 space-y-3" aria-live="polite">
       {requests.map((request) => {
+        if (request.capability === "camera.record") {
+          return (
+            <CameraRecorderPanel
+              key={request.requestId}
+              request={request}
+              onDecision={onDecision}
+            />
+          );
+        }
         const payload = request.payload as Record<string, unknown>;
+        const downloadBytes =
+          typeof payload.base64 === "string"
+            ? Math.floor(payload.base64.length * 3 / 4)
+            : utf8Size(String(payload.text ?? ""));
         return (
           <div
             key={request.requestId}
@@ -206,7 +627,7 @@ function CapabilityTray({
                 {request.capability === "download.create" ? (
                   <p className="mt-2 font-mono text-xs">
                     {String(payload.filename ?? "download.txt")} ·{" "}
-                    {utf8Size(String(payload.text ?? "")).toLocaleString()} bytes
+                    {downloadBytes.toLocaleString()} bytes
                   </p>
                 ) : null}
               </div>

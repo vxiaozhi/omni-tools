@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "regex-memo",
+  "version": "1.0.0",
+  "entry": "/plugins/regex-memo/index.html",
+  "category": "development",
+  "tags": [
+    "development",
+    "regex",
+    "memo"
+  ],
+  "icon": "Braces",
+  "featured": false,
+  "sortOrder": 630,
+  "capabilities": [],
+  "i18n": {
+    "en": {
+      "name": "Regex memo",
+      "description": "Regular expression syntax and pattern reference sheet.",
+      "help": "Regular expression syntax and pattern reference sheet. All processing stays in this browser sandbox."
+    },
+    "zh": {
+      "name": "正则表达式速查表",
+      "description": "正则表达式语法与常用模式参考表。",
+      "help": "正则表达式语法与常用模式参考表。 所有处理均在当前浏览器沙箱内完成。"
+    }
+  }
+}

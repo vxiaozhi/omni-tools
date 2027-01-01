@@ -1,5 +1,5 @@
 export const HOST_PROTOCOL_CHANNEL = "omnitools-host" as const;
-export const HOST_PROTOCOL_VERSION = "1.0.0" as const;
+export const HOST_PROTOCOL_VERSION = "1.1.0" as const;
 export const HOST_PROTOCOL_MAJOR = 1 as const;
 export const PLUGIN_MANIFEST_SCHEMA_VERSION = 1 as const;
 export const SHARE_STATE_SCHEMA_VERSION = 1 as const;
@@ -16,7 +16,8 @@ export const HOST_SLOTS = [
 export const CAPABILITIES = [
   "file.read",
   "clipboard.write",
-  "download.create"
+  "download.create",
+  "camera.record"
 ] as const;
 
 export const HOSTABLE_LOCALES = ["en", "zh"] as const;
@@ -75,6 +76,7 @@ export interface ShareStateEnvelope {
 export interface CapabilityPayloadMap {
   "file.read": {
     accept?: string;
+    mode?: "text" | "base64";
     label?: string;
   };
   "clipboard.write": {
@@ -83,8 +85,12 @@ export interface CapabilityPayloadMap {
   };
   "download.create": {
     filename: string;
-    text: string;
+    text?: string;
+    base64?: string;
     mimeType?: string;
+    label?: string;
+  };
+  "camera.record": {
     label?: string;
   };
 }
@@ -101,7 +107,8 @@ export interface CapabilityResultDataMap {
     name: string;
     type: string;
     size: number;
-    text: string;
+    text?: string;
+    base64?: string;
   };
   "clipboard.write": {
     copied: true;
@@ -109,6 +116,9 @@ export interface CapabilityResultDataMap {
   "download.create": {
     filename: string;
     bytes: number;
+  };
+  "camera.record": {
+    closed: true;
   };
 }
 
@@ -239,7 +249,7 @@ export function validatePluginManifest(value: unknown): string[] {
   if (typeof value.featured !== "boolean") errors.push("featured must be a boolean");
   if (!Number.isInteger(value.sortOrder)) errors.push("sortOrder must be an integer");
   if (!Array.isArray(value.capabilities) || !value.capabilities.every(isCapability)) {
-    errors.push("capabilities may only contain file.read, clipboard.write and download.create");
+    errors.push("capabilities may only contain file.read, clipboard.write, download.create and camera.record");
   }
   if (!isRecord(value.i18n)) {
     errors.push("i18n is required");

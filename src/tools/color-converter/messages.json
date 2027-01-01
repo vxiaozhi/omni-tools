@@ -1,0 +1,14 @@
+{
+  "en": {
+    "input": "Input",
+    "output": "Output",
+    "copy": "Copy",
+    "download": "Download"
+  },
+  "zh": {
+    "input": "输入",
+    "output": "输出",
+    "copy": "复制",
+    "download": "下载"
+  }
+}

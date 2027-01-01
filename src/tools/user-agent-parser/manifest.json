@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "user-agent-parser",
+  "version": "1.0.0",
+  "entry": "/plugins/user-agent-parser/index.html",
+  "category": "web",
+  "tags": [
+    "web",
+    "user",
+    "agent",
+    "parser"
+  ],
+  "icon": "Link2",
+  "featured": false,
+  "sortOrder": 420,
+  "capabilities": [
+    "clipboard.write"
+  ],
+  "i18n": {
+    "en": {
+      "name": "User-agent parser",
+      "description": "Detect and parse Browser, Engine, OS, CPU, and Device type/model from an user-agent string.",
+      "help": "Detect and parse Browser, Engine, OS, CPU, and Device type/model from an user-agent string. All processing stays in this browser sandbox."
+    },
+    "zh": {
+      "name": "用户代理分析器",
+      "description": "从用户代理字符串中检测和分析浏览器、引擎、操作系统、CPU和设备类型/型号。",
+      "help": "从用户代理字符串中检测和分析浏览器、引擎、操作系统、CPU和设备类型/型号。 所有处理均在当前浏览器沙箱内完成。"
+    }
+  }
+}

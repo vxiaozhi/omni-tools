@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { HOST_PROTOCOL_VERSION } from "./tools.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const packageJson = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
@@ -67,7 +68,7 @@ const manifest = {
   schemaVersion: 1,
   name: "omnitools-frontend",
   version,
-  hostProtocol: "1.0.0",
+  hostProtocol: HOST_PROTOCOL_VERSION,
   artifact: path.basename(tarball),
   artifactSha256: sha256File(tarball),
   files
@@ -113,7 +114,7 @@ const provenance = {
     buildType: "https://omnitools.dev/build/frontend-release/v1",
     externalParameters: {
       version,
-      hostProtocol: "1.0.0",
+      hostProtocol: HOST_PROTOCOL_VERSION,
       command: "npm run build"
     },
     internalParameters: {

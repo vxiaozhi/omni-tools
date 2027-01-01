@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "random-port-generator",
+  "version": "1.0.0",
+  "entry": "/plugins/random-port-generator/index.html",
+  "category": "development",
+  "tags": [
+    "development",
+    "random",
+    "port",
+    "generator"
+  ],
+  "icon": "Braces",
+  "featured": false,
+  "sortOrder": 520,
+  "capabilities": [
+    "clipboard.write"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Random port generator",
+      "description": "Generate random port numbers outside of the range of \"known\" ports (0-1023).",
+      "help": "Generate random port numbers outside of the range of \"known\" ports (0-1023). All processing stays in this browser sandbox."
+    },
+    "zh": {
+      "name": "随机端口生成",
+      "description": "生成“已知”端口范围（0-1023）之外的随机端口号。",
+      "help": "生成“已知”端口范围（0-1023）之外的随机端口号。 所有处理均在当前浏览器沙箱内完成。"
+    }
+  }
+}

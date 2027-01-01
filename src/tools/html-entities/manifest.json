@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "html-entities",
+  "version": "1.0.0",
+  "entry": "/plugins/html-entities/index.html",
+  "category": "web",
+  "tags": [
+    "web",
+    "html",
+    "entities"
+  ],
+  "icon": "Link2",
+  "featured": false,
+  "sortOrder": 310,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Escape HTML entities",
+      "description": "Escape or unescape HTML entities (replace characters like <,>, &, \" and \\' with their HTML version)",
+      "help": "Escape or unescape HTML entities (replace characters like <,>, &, \" and \\' with their HTML version) All processing stays in this browser sandbox."
+    },
+    "zh": {
+      "name": "转义html实体",
+      "description": "转义或unescape html实体（将<、>、&、“和\\'替换为其html版本）",
+      "help": "转义或unescape html实体（将<、>、&、“和\\'替换为其html版本） 所有处理均在当前浏览器沙箱内完成。"
+    }
+  }
+}

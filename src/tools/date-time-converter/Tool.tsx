@@ -2,14 +2,25 @@ import { useMemo } from "react";
 import messages from "./messages.json";
 import { usePluginLocale } from "../../plugin-runtime/context";
 import { usePluginShareState } from "../../plugin-runtime/share";
-import { ErrorNotice, Field } from "../../plugin-runtime/ui";
+import { CopyButton, ErrorNotice, Field } from "../../plugin-runtime/ui";
 import { convertDateTime } from "./logic";
 
-function ResultRow({ label, value }: { label: string; value: string | number }) {
+function ResultRow({
+  label,
+  value,
+  copyLabel
+}: {
+  label: string;
+  value: string | number;
+  copyLabel: string;
+}) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-      <p className="text-xs font-bold uppercase tracking-wide text-slate-500">{label}</p>
-      <p className="mt-1 break-all font-mono text-sm text-slate-800">{value}</p>
+    <div className="flex items-start justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+      <div className="min-w-0">
+        <p className="text-xs font-bold uppercase tracking-wide text-slate-500">{label}</p>
+        <p className="mt-1 break-all font-mono text-sm text-slate-800">{value}</p>
+      </div>
+      <CopyButton value={String(value)} label={copyLabel} />
     </div>
   );
 }
@@ -42,11 +53,15 @@ export default function DateTimeConverterTool() {
       </div>
       {result.ok ? (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <ResultRow label={copy.iso} value={result.value.iso} />
-          <ResultRow label={copy.utc} value={result.value.utc} />
-          <ResultRow label={copy.local} value={result.value.local} />
-          <ResultRow label={copy.seconds} value={result.value.epochSeconds} />
-          <ResultRow label={copy.milliseconds} value={result.value.epochMilliseconds} />
+          <ResultRow label={copy.iso} value={result.value.iso} copyLabel={copy.copy} />
+          <ResultRow label={copy.utc} value={result.value.utc} copyLabel={copy.copy} />
+          <ResultRow label={copy.local} value={result.value.local} copyLabel={copy.copy} />
+          <ResultRow label={copy.seconds} value={result.value.epochSeconds} copyLabel={copy.copy} />
+          <ResultRow
+            label={copy.milliseconds}
+            value={result.value.epochMilliseconds}
+            copyLabel={copy.copy}
+          />
         </div>
       ) : (
         <ErrorNotice message={copy.invalid} />

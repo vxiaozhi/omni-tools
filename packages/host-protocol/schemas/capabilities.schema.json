@@ -6,7 +6,7 @@
   "required": ["capability", "payload"],
   "properties": {
     "capability": {
-      "enum": ["file.read", "clipboard.write", "download.create"]
+      "enum": ["file.read", "clipboard.write", "download.create", "camera.record"]
     },
     "payload": {
       "type": "object"
@@ -21,6 +21,7 @@
           "additionalProperties": false,
           "properties": {
             "accept": { "type": "string" },
+            "mode": { "enum": ["text", "base64"] },
             "label": { "type": "string" }
           }
         }
@@ -46,11 +47,24 @@
         "payload": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["filename", "text"],
+          "required": ["filename"],
           "properties": {
             "filename": { "type": "string", "pattern": "^[A-Za-z0-9._-]{1,160}$" },
             "text": { "type": "string", "maxLength": 5242880 },
+            "base64": { "type": "string", "maxLength": 16000000 },
             "mimeType": { "type": "string" },
+            "label": { "type": "string", "maxLength": 120 }
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "capability": { "const": "camera.record" },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
             "label": { "type": "string", "maxLength": 120 }
           }
         }

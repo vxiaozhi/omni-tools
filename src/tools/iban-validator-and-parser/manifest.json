@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "iban-validator-and-parser",
+  "version": "1.0.0",
+  "entry": "/plugins/iban-validator-and-parser/index.html",
+  "category": "data",
+  "tags": [
+    "data",
+    "iban",
+    "validator",
+    "and",
+    "parser"
+  ],
+  "icon": "Braces",
+  "featured": false,
+  "sortOrder": 1020,
+  "capabilities": [
+    "clipboard.write"
+  ],
+  "i18n": {
+    "en": {
+      "name": "IBAN validator and parser",
+      "description": "Validate and parse IBAN numbers. Check if an IBAN is valid and get the country, BBAN, if it is a QR-IBAN and the IBAN friendly format.",
+      "help": "Validate and parse IBAN numbers. Check if an IBAN is valid and get the country, BBAN, if it is a QR-IBAN and the IBAN friendly format. All processing stays in this browser sandbox."
+    },
+    "zh": {
+      "name": "IBAN验证器和解析器",
+      "description": "验证和分析IBAN编号。检查IBAN是否有效，并获取国家BBAN，如果它是QR-IBAN和IBAN友好格式。",
+      "help": "验证和分析IBAN编号。检查IBAN是否有效，并获取国家BBAN，如果它是QR-IBAN和IBAN友好格式。 所有处理均在当前浏览器沙箱内完成。"
+    }
+  }
+}

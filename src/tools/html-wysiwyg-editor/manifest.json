@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "html-wysiwyg-editor",
+  "version": "1.0.0",
+  "entry": "/plugins/html-wysiwyg-editor/index.html",
+  "category": "web",
+  "tags": [
+    "web",
+    "html",
+    "wysiwyg",
+    "editor"
+  ],
+  "icon": "Link2",
+  "featured": false,
+  "sortOrder": 410,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "HTML WYSIWYG editor",
+      "description": "Online, feature-rich WYSIWYG HTML editor which generates the source code of the content immediately.",
+      "help": "Online, feature-rich WYSIWYG HTML editor which generates the source code of the content immediately. All processing stays in this browser sandbox."
+    },
+    "zh": {
+      "name": "HTML所见即所得编辑器",
+      "description": "在线HTML编辑器具有功能丰富的所见即所得编辑器，立即获得内容的源代码。",
+      "help": "在线HTML编辑器具有功能丰富的所见即所得编辑器，立即获得内容的源代码。 所有处理均在当前浏览器沙箱内完成。"
+    }
+  }
+}

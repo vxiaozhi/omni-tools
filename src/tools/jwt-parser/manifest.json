@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "jwt-parser",
+  "version": "1.0.0",
+  "entry": "/plugins/jwt-parser/index.html",
+  "category": "web",
+  "tags": [
+    "web",
+    "jwt",
+    "parser"
+  ],
+  "icon": "Link2",
+  "featured": false,
+  "sortOrder": 380,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "JWT parser",
+      "description": "Parse and decode your JSON Web Token (jwt) and display its content.",
+      "help": "Parse and decode your JSON Web Token (jwt) and display its content. All processing stays in this browser sandbox."
+    },
+    "zh": {
+      "name": "JWT 解析器",
+      "description": "解析和解码JSON Web Token（jwt）并显示其内容。",
+      "help": "解析和解码JSON Web Token（jwt）并显示其内容。 所有处理均在当前浏览器沙箱内完成。"
+    }
+  }
+}

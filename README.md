@@ -38,9 +38,12 @@ rules or an application server.
 - Plugins are untrusted code in `<iframe sandbox="allow-scripts">` with an
   opaque origin and a content-hash CSP. Network access, host DOM, cookies,
   storage, popups, forms, downloads, and top navigation are unavailable.
-- Only three host-mediated capabilities exist: `file.read`,
-  `clipboard.write`, and `download.create`. The host shows an explicit approval
-  tray and requires a user action before completing any request.
+- Four host-mediated capabilities exist: `file.read`, `clipboard.write`,
+  `download.create`, and `camera.record` (hostProtocol 1.1). File reads and
+  downloads support bounded UTF-8 and Base64 payloads. The host shows an
+  explicit approval tray and requires a user action before completing any
+  request; camera and microphone access stays in the host page because plugin
+  iframes keep `allow=""`.
 - Input and output stay in memory. Only an explicit “Generate state link”
   action writes a bounded, versioned payload to the URL fragment. Social links
   always use the canonical tool URL.
@@ -53,14 +56,10 @@ Read [the architecture](docs/architecture.md) and
 
 ## First-party tools
 
-The initial set contains six pure-browser utilities:
-
-- JSON Viewer & Formatter
-- URL Encoder & Decoder
-- Base64 String Converter
-- Text Hash Generator
-- UUID v4 Generator
-- Date & Timestamp Converter
+The catalog contains 86 pure-browser utilities across crypto, converters, web
+development, images and video, network tooling, math, measurement, text, and
+data. It includes the original six OmniTools utilities and the remaining 80
+utilities migrated from it-tools.
 
 ## Verification
 
@@ -76,8 +75,8 @@ npm run release
 
 `verify:extension` builds a CI-only fixture plugin without editing host route
 or build code. Playwright verifies real static routes, opaque-origin isolation,
-CSP/network blocking, explicit capability approval for file/clipboard/download,
-and explicit-only share state.
+CSP/network blocking, explicit capability approval for file/clipboard/download
+and camera capture, and explicit-only share state.
 
 ## Release and supply chain
 
@@ -94,7 +93,7 @@ See [releasing](docs/releasing.md).
 Contributions use GPL-3.0-or-later and require a DCO `Signed-off-by` trailer.
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
-The initial tool behaviors are adapted from
+The migrated tool behaviors are adapted from
 [it-tools](https://github.com/CorentinTh/it-tools), Copyright Corentin
 Thomasset and contributors, under GPL-3.0-or-later. Preserve upstream notices
 when adding migrated tools.

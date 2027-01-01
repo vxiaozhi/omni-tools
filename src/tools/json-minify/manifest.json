@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "json-minify",
+  "version": "1.0.0",
+  "entry": "/plugins/json-minify/index.html",
+  "category": "development",
+  "tags": [
+    "development",
+    "json",
+    "minify"
+  ],
+  "icon": "Braces",
+  "featured": false,
+  "sortOrder": 540,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "JSON minify",
+      "description": "Minify and compress your JSON by removing unnecessary whitespace.",
+      "help": "Minify and compress your JSON by removing unnecessary whitespace. All processing stays in this browser sandbox."
+    },
+    "zh": {
+      "name": "JSON 压缩",
+      "description": "通过删除不必要的空白来缩小和压缩JSON。",
+      "help": "通过删除不必要的空白来缩小和压缩JSON。 所有处理均在当前浏览器沙箱内完成。"
+    }
+  }
+}

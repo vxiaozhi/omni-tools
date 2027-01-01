@@ -50,3 +50,59 @@ textarea:focus-visible {
 .panel {
   @apply rounded-2xl border border-slate-200/80 bg-white shadow-card;
 }
+
+.memo-panel {
+  @apply panel p-5 text-sm leading-6 text-slate-700;
+}
+
+.memo-panel h1,
+.memo-panel h2,
+.memo-panel h3 {
+  @apply mb-3 mt-5 font-bold text-slate-900;
+}
+
+.memo-panel h1:first-child,
+.memo-panel h2:first-child {
+  @apply mt-0;
+}
+
+.memo-panel h2 {
+  @apply text-lg;
+}
+
+.memo-panel p,
+.memo-panel ul,
+.memo-panel ol,
+.memo-panel pre,
+.memo-panel table {
+  @apply my-3;
+}
+
+.memo-panel ul {
+  @apply list-disc pl-6;
+}
+
+.memo-panel ol {
+  @apply list-decimal pl-6;
+}
+
+.memo-panel code {
+  @apply rounded bg-slate-100 px-1 py-0.5 font-mono text-xs text-slate-800;
+}
+
+.memo-panel pre {
+  @apply overflow-auto rounded-xl bg-slate-950 p-4 text-xs text-slate-100;
+}
+
+.memo-panel pre code {
+  @apply bg-transparent p-0 text-inherit;
+}
+
+.memo-panel table {
+  @apply w-full border-collapse text-left;
+}
+
+.memo-panel th,
+.memo-panel td {
+  @apply border border-slate-200 px-3 py-2 align-top;
+}

@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const TOOLS_DIR = path.join(ROOT, "src", "tools");
 export const GENERATED_DIR = path.join(ROOT, ".omnitools");
-export const HOST_PROTOCOL_VERSION = "1.0.0";
+export const HOST_PROTOCOL_VERSION = "1.1.0";
 export const PLUGIN_SCHEMA_VERSION = 1;
 export const SITE_ORIGIN = (
   process.env.OMNITOOLS_SITE_ORIGIN ?? "https://omnitools.dev"
@@ -13,7 +13,8 @@ export const SITE_ORIGIN = (
 const ALLOWED_CAPABILITIES = new Set([
   "file.read",
   "clipboard.write",
-  "download.create"
+  "download.create",
+  "camera.record"
 ]);
 const LOCALES = ["en", "zh"];
 const pluginIdPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -83,7 +84,7 @@ export function validateManifest(manifest, directoryName) {
     new Set(manifest.capabilities).size !== manifest.capabilities.length
   ) {
     errors.push(
-      "capabilities must contain unique file.read, clipboard.write or download.create values"
+      "capabilities must contain unique file.read, clipboard.write, download.create or camera.record values"
     );
   }
   for (const locale of LOCALES) {
@@ -225,6 +226,7 @@ function hostHtml({ locale, manifest, routeKey }) {
     "script-src 'self'",
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data:",
+    "media-src 'self' blob:",
     "connect-src 'none'",
     "frame-src 'self'",
     "object-src 'none'",

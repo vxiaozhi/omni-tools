@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "yaml-to-toml",
+  "version": "1.0.0",
+  "entry": "/plugins/yaml-to-toml/index.html",
+  "category": "converter",
+  "tags": [
+    "converter",
+    "yaml",
+    "toml"
+  ],
+  "icon": "Binary",
+  "featured": false,
+  "sortOrder": 300,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "YAML to TOML",
+      "description": "Parse and convert YAML to TOML.",
+      "help": "Parse and convert YAML to TOML. All processing stays in this browser sandbox."
+    },
+    "zh": {
+      "name": "YAML 到 TOML",
+      "description": "解析YAML并将其转换为TOML。",
+      "help": "解析YAML并将其转换为TOML。 所有处理均在当前浏览器沙箱内完成。"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "chronometer",
+  "version": "1.0.0",
+  "entry": "/plugins/chronometer/index.html",
+  "category": "measurement",
+  "tags": [
+    "measurement",
+    "chronometer"
+  ],
+  "icon": "Clock3",
+  "featured": false,
+  "sortOrder": 810,
+  "capabilities": [
+    "clipboard.write"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Chronometer",
+      "description": "Monitor the duration of a thing. Basically a chronometer with simple chronometer features.",
+      "help": "Monitor the duration of a thing. Basically a chronometer with simple chronometer features. All processing stays in this browser sandbox."
+    },
+    "zh": {
+      "name": "计时器",
+      "description": "监控事物的持续时间。基本上是一种具有简单计时器功能的计时器。",
+      "help": "监控事物的持续时间。基本上是一种具有简单计时器功能的计时器。 所有处理均在当前浏览器沙箱内完成。"
+    }
+  }
+}

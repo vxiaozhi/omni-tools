@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "crontab-generator",
+  "version": "1.0.0",
+  "entry": "/plugins/crontab-generator/index.html",
+  "category": "development",
+  "tags": [
+    "development",
+    "crontab",
+    "generator"
+  ],
+  "icon": "Braces",
+  "featured": false,
+  "sortOrder": 530,
+  "capabilities": [
+    "clipboard.write"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Crontab generator",
+      "description": "Validate and generate crontab and get the human-readable description of the cron schedule.",
+      "help": "Validate and generate crontab and get the human-readable description of the cron schedule. All processing stays in this browser sandbox."
+    },
+    "zh": {
+      "name": "Crontab 表达式生成",
+      "description": "验证并生成crontab，并获取cron调度的可读描述。",
+      "help": "验证并生成crontab，并获取cron调度的可读描述。 所有处理均在当前浏览器沙箱内完成。"
+    }
+  }
+}

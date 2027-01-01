@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "base64-file-converter",
+  "version": "1.0.0",
+  "entry": "/plugins/base64-file-converter/index.html",
+  "category": "converter",
+  "tags": [
+    "converter",
+    "base64",
+    "file"
+  ],
+  "icon": "Binary",
+  "featured": false,
+  "sortOrder": 230,
+  "capabilities": [
+    "file.read",
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Base64 file converter",
+      "description": "Convert a string, file, or image into its base64 representation.",
+      "help": "Convert a string, file, or image into its base64 representation. All processing stays in this browser sandbox."
+    },
+    "zh": {
+      "name": "Base64 文件转换器",
+      "description": "将字符串、文件或图像转换为其 Base64 表示形式。",
+      "help": "将字符串、文件或图像转换为其 Base64 表示形式。 所有处理均在当前浏览器沙箱内完成。"
+    }
+  }
+}

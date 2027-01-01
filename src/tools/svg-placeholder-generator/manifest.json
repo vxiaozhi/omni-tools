@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "svg-placeholder-generator",
+  "version": "1.0.0",
+  "entry": "/plugins/svg-placeholder-generator/index.html",
+  "category": "images-videos",
+  "tags": [
+    "images-videos",
+    "svg",
+    "placeholder",
+    "generator"
+  ],
+  "icon": "Wrench",
+  "featured": false,
+  "sortOrder": 430,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "SVG placeholder generator",
+      "description": "Generate svg images to use as a placeholder in your applications.",
+      "help": "Generate svg images to use as a placeholder in your applications. All processing stays in this browser sandbox."
+    },
+    "zh": {
+      "name": "SVG 占位符生成器",
+      "description": "生成 svg 图像以用作应用程序中的占位符。",
+      "help": "生成 svg 图像以用作应用程序中的占位符。 所有处理均在当前浏览器沙箱内完成。"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "math-evaluator",
+  "version": "1.0.0",
+  "entry": "/plugins/math-evaluator/index.html",
+  "category": "math",
+  "tags": [
+    "math",
+    "evaluator"
+  ],
+  "icon": "Binary",
+  "featured": false,
+  "sortOrder": 710,
+  "capabilities": [
+    "clipboard.write"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Math evaluator",
+      "description": "A calculator for evaluating mathematical expressions. You can use functions like sqrt, cos, sin, abs, etc.",
+      "help": "A calculator for evaluating mathematical expressions. You can use functions like sqrt, cos, sin, abs, etc. All processing stays in this browser sandbox."
+    },
+    "zh": {
+      "name": "数学计算器",
+      "description": "计算数学表达式的计算器。您可以使用sqrt、cos、sin、abs等函数。",
+      "help": "计算数学表达式的计算器。您可以使用sqrt、cos、sin、abs等函数。 所有处理均在当前浏览器沙箱内完成。"
+    }
+  }
+}

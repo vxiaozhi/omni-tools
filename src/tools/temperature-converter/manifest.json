@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "temperature-converter",
+  "version": "1.0.0",
+  "entry": "/plugins/temperature-converter/index.html",
+  "category": "measurement",
+  "tags": [
+    "measurement",
+    "temperature",
+    "converter"
+  ],
+  "icon": "Clock3",
+  "featured": false,
+  "sortOrder": 820,
+  "capabilities": [
+    "clipboard.write"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Temperature converter",
+      "description": "Degrees temperature conversions for Kelvin, Celsius, Fahrenheit, Rankine, Delisle, Newton, Réaumur, and Rømer.",
+      "help": "Degrees temperature conversions for Kelvin, Celsius, Fahrenheit, Rankine, Delisle, Newton, Réaumur, and Rømer. All processing stays in this browser sandbox."
+    },
+    "zh": {
+      "name": "温度转换器",
+      "description": "开尔文、摄氏度、华氏度、兰金、德莱尔、牛顿、雷奥穆尔和罗默温度度数转换。",
+      "help": "开尔文、摄氏度、华氏度、兰金、德莱尔、牛顿、雷奥穆尔和罗默温度度数转换。 所有处理均在当前浏览器沙箱内完成。"
+    }
+  }
+}

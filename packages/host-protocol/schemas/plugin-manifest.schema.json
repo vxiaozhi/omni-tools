@@ -31,7 +31,7 @@
     "sortOrder": { "type": "integer" },
     "capabilities": {
       "type": "array",
-      "items": { "enum": ["file.read", "clipboard.write", "download.create"] },
+      "items": { "enum": ["file.read", "clipboard.write", "download.create", "camera.record"] },
       "uniqueItems": true
     },
     "i18n": {

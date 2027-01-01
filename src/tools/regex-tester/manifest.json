@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "regex-tester",
+  "version": "1.0.0",
+  "entry": "/plugins/regex-tester/index.html",
+  "category": "development",
+  "tags": [
+    "development",
+    "regex",
+    "tester"
+  ],
+  "icon": "Braces",
+  "featured": false,
+  "sortOrder": 620,
+  "capabilities": [
+    "clipboard.write"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Regex tester",
+      "description": "Test regular expressions, inspect captures and render a railroad diagram.",
+      "help": "Test regular expressions, inspect captures and render a railroad diagram. All processing stays in this browser sandbox."
+    },
+    "zh": {
+      "name": "正则表达式测试器",
+      "description": "测试正则表达式、查看捕获组并渲染铁路图。",
+      "help": "测试正则表达式、查看捕获组并渲染铁路图。 所有处理均在当前浏览器沙箱内完成。"
+    }
+  }
+}

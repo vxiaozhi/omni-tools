@@ -30,10 +30,17 @@ const iconMap: Record<string, LucideIcon> = {
 };
 
 const categoryNames: Record<string, { en: string; zh: string }> = {
+  "crypto": { en: "Crypto", zh: "密码与安全" },
+  "converter": { en: "Converter", zh: "格式转换" },
+  "images-videos": { en: "Images & Videos", zh: "图像与视频" },
+  "development": { en: "Development", zh: "开发辅助" },
+  "network": { en: "Network", zh: "网络工具" },
+  "math": { en: "Math", zh: "数学" },
+  "measurement": { en: "Measurement", zh: "测量与计时" },
+  "text": { en: "Text", zh: "文本" },
   data: { en: "Data", zh: "数据处理" },
   web: { en: "Web", zh: "Web 开发" },
   encoding: { en: "Encoding", zh: "编码转换" },
-  crypto: { en: "Security", zh: "安全" },
   developer: { en: "Developer", zh: "开发辅助" },
   time: { en: "Time", zh: "时间" }
 };

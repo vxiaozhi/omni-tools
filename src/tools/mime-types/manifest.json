@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "mime-types",
+  "version": "1.0.0",
+  "entry": "/plugins/mime-types/index.html",
+  "category": "web",
+  "tags": [
+    "web",
+    "mime",
+    "types"
+  ],
+  "icon": "Link2",
+  "featured": false,
+  "sortOrder": 370,
+  "capabilities": [
+    "clipboard.write"
+  ],
+  "i18n": {
+    "en": {
+      "name": "MIME types",
+      "description": "Convert MIME types to file extensions and vice-versa.",
+      "help": "Convert MIME types to file extensions and vice-versa. All processing stays in this browser sandbox."
+    },
+    "zh": {
+      "name": "mime类型",
+      "description": "将mime类型转换为扩展，反之亦然。",
+      "help": "将mime类型转换为扩展，反之亦然。 所有处理均在当前浏览器沙箱内完成。"
+    }
+  }
+}

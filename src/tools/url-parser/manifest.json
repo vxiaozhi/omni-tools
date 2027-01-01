@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "url-parser",
+  "version": "1.0.0",
+  "entry": "/plugins/url-parser/index.html",
+  "category": "web",
+  "tags": [
+    "web",
+    "url",
+    "parser"
+  ],
+  "icon": "Link2",
+  "featured": false,
+  "sortOrder": 320,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "URL parser",
+      "description": "Parse a URL into its separate constituent parts (protocol, origin, params, port, username-password, ...)",
+      "help": "Parse a URL into its separate constituent parts (protocol, origin, params, port, username-password, ...) All processing stays in this browser sandbox."
+    },
+    "zh": {
+      "name": "Url分析器",
+      "description": "解析url字符串以获取所有不同的部分（协议、来源、参数、端口、用户名密码…）",
+      "help": "解析url字符串以获取所有不同的部分（协议、来源、参数、端口、用户名密码…） 所有处理均在当前浏览器沙箱内完成。"
+    }
+  }
+}

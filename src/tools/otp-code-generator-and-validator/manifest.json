@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "otp-code-generator-and-validator",
+  "version": "1.0.0",
+  "entry": "/plugins/otp-code-generator-and-validator/index.html",
+  "category": "web",
+  "tags": [
+    "web",
+    "otp",
+    "code",
+    "generator",
+    "and",
+    "validator"
+  ],
+  "icon": "Link2",
+  "featured": false,
+  "sortOrder": 360,
+  "capabilities": [
+    "clipboard.write"
+  ],
+  "i18n": {
+    "en": {
+      "name": "OTP code generator and validator",
+      "description": "Generate and validate time-based one-time password codes locally.",
+      "help": "Generate and validate time-based one-time password codes locally. All processing stays in this browser sandbox."
+    },
+    "zh": {
+      "name": "OTP 验证码生成与校验",
+      "description": "在本地生成并校验基于时间的一次性密码验证码。",
+      "help": "在本地生成并校验基于时间的一次性密码验证码。 所有处理均在当前浏览器沙箱内完成。"
+    }
+  }
+}
