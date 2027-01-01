@@ -59,10 +59,19 @@ async function buildPluginScript(tool) {
     minify: true,
     legalComments: "none",
     define: {
-      "process.env.NODE_ENV": '"production"'
+      "process.env.NODE_ENV": '"production"',
+      fetch: "undefined",
+      XMLHttpRequest: "undefined",
+      WebSocket: "undefined",
+      EventSource: "undefined",
+      localStorage: "undefined",
+      sessionStorage: "undefined"
     },
     loader: {
       ".json": "json"
+    },
+    alias: {
+      tls: path.join(ROOT, "src", "shims", "tls.ts")
     }
   });
   const js = result.outputFiles.find((file) => file.path.endsWith(".js"));

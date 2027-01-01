@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "eta-calculator",
+  "version": "1.0.0",
+  "entry": "/plugins/eta-calculator/index.html",
+  "category": "math",
+  "tags": [
+    "math",
+    "eta",
+    "calculator"
+  ],
+  "icon": "Binary",
+  "featured": false,
+  "sortOrder": 720,
+  "capabilities": [
+    "clipboard.write"
+  ],
+  "i18n": {
+    "en": {
+      "name": "ETA calculator",
+      "description": "An ETA (Estimated Time of Arrival) calculator to determine the approximate end time of a task, for example, the end time and duration of a file download.",
+      "help": "An ETA (Estimated Time of Arrival) calculator to determine the approximate end time of a task, for example, the end time and duration of a file download. All processing stays in this browser sandbox."
+    },
+    "zh": {
+      "name": "ETA 计算器",
+      "description": "ETA（估计到达时间）计算器，用于知道任务的近似结束时间，例如下载的结束时刻。",
+      "help": "ETA（估计到达时间）计算器，用于知道任务的近似结束时间，例如下载的结束时刻。 所有处理均在当前浏览器沙箱内完成。"
+    }
+  }
+}

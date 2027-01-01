@@ -38,7 +38,10 @@ It does not import host React state or access host DOM.
 The host creates a random channel, responds to `plugin.ready` with
 `host.hello`, and only accepts later messages from the exact iframe window with
 that channel. Capability requests are queued in a host tray for explicit user
-approval.
+approval. HostProtocol 1.1 adds bounded Base64 file read/download payloads and
+a `camera.record` capability. Camera and microphone streams are created only in
+the top-level host permission panel; sandboxed plugin iframes keep `allow=""`
+and never receive media devices.
 
 ## Host extension slots
 

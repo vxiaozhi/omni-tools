@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "roman-numeral-converter",
+  "version": "1.0.0",
+  "entry": "/plugins/roman-numeral-converter/index.html",
+  "category": "converter",
+  "tags": [
+    "converter",
+    "roman",
+    "numeral"
+  ],
+  "icon": "Binary",
+  "featured": false,
+  "sortOrder": 220,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Roman numeral converter",
+      "description": "Convert Roman numerals to numbers and convert numbers to Roman numerals.",
+      "help": "Convert Roman numerals to numbers and convert numbers to Roman numerals. All processing stays in this browser sandbox."
+    },
+    "zh": {
+      "name": "罗马数字转换器",
+      "description": "将罗马数字转换为数字，并将数字转换为罗马数字。",
+      "help": "将罗马数字转换为数字，并将数字转换为罗马数字。 所有处理均在当前浏览器沙箱内完成。"
+    }
+  }
+}

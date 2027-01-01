@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "phone-parser-and-formatter",
+  "version": "1.0.0",
+  "entry": "/plugins/phone-parser-and-formatter/index.html",
+  "category": "data",
+  "tags": [
+    "data",
+    "phone",
+    "parser",
+    "and",
+    "formatter"
+  ],
+  "icon": "Braces",
+  "featured": false,
+  "sortOrder": 1010,
+  "capabilities": [
+    "clipboard.write"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Phone parser and formatter",
+      "description": "Parse, validate and format phone numbers. Get information about the phone number, like the country code, type, etc.",
+      "help": "Parse, validate and format phone numbers. Get information about the phone number, like the country code, type, etc. All processing stays in this browser sandbox."
+    },
+    "zh": {
+      "name": "电话分析器和格式化程序",
+      "description": "解析、验证和格式化电话号码。获取有关电话号码的信息，如国家/地区代码、类型等。",
+      "help": "解析、验证和格式化电话号码。获取有关电话号码的信息，如国家/地区代码、类型等。 所有处理均在当前浏览器沙箱内完成。"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "numeronym-generator",
+  "version": "1.0.0",
+  "entry": "/plugins/numeronym-generator/index.html",
+  "category": "text",
+  "tags": [
+    "text",
+    "numeronym",
+    "generator"
+  ],
+  "icon": "Wrench",
+  "featured": false,
+  "sortOrder": 960,
+  "capabilities": [
+    "clipboard.write"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Numeronym generator",
+      "description": "A numeronym is a word where a number is used to form an abbreviation. For example, \"i18n\" is a numeronym of \"internationalization\" where 18 stands for the number of letters between the first i and the last n in the word.",
+      "help": "A numeronym is a word where a number is used to form an abbreviation. For example, \"i18n\" is a numeronym of \"internationalization\" where 18 stands for the number of letters between the first i and the last n in the word. All processing stays in this browser sandbox."
+    },
+    "zh": {
+      "name": "数字名称生成器",
+      "description": "数字名是一个用数字构成缩写的词。例如，“i18n”是“国际化”的名词，其中18表示单词中第一个i和最后一个n之间的字母数。",
+      "help": "数字名是一个用数字构成缩写的词。例如，“i18n”是“国际化”的名词，其中18表示单词中第一个i和最后一个n之间的字母数。 所有处理均在当前浏览器沙箱内完成。"
+    }
+  }
+}

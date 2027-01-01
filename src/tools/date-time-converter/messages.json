@@ -1,4 +1,4 @@
 {
-  "en": {"input": "Timestamp or date", "now": "Use now", "iso": "ISO 8601", "utc": "UTC", "local": "Local time", "seconds": "Unix seconds", "milliseconds": "Unix milliseconds", "invalid": "Enter a valid timestamp or date."},
-  "zh": {"input": "时间戳或日期", "now": "使用当前时间", "iso": "ISO 8601", "utc": "UTC", "local": "本地时间", "seconds": "Unix 秒", "milliseconds": "Unix 毫秒", "invalid": "请输入有效的时间戳或日期。"}
+  "en": {"input": "Timestamp or date", "now": "Use now", "iso": "ISO 8601", "utc": "UTC", "local": "Local time", "seconds": "Unix seconds", "milliseconds": "Unix milliseconds", "copy": "Copy", "invalid": "Enter a valid timestamp or date."},
+  "zh": {"input": "时间戳或日期", "now": "使用当前时间", "iso": "ISO 8601", "utc": "UTC", "local": "本地时间", "seconds": "Unix 秒", "milliseconds": "Unix 毫秒", "copy": "复制", "invalid": "请输入有效的时间戳或日期。"}
 }

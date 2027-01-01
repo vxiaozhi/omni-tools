@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "keycode-info",
+  "version": "1.0.0",
+  "entry": "/plugins/keycode-info/index.html",
+  "category": "web",
+  "tags": [
+    "web",
+    "keycode",
+    "info"
+  ],
+  "icon": "Link2",
+  "featured": false,
+  "sortOrder": 390,
+  "capabilities": [
+    "clipboard.write"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Keycode info",
+      "description": "Find the javascript keycode, code, location and modifiers of any pressed key.",
+      "help": "Find the javascript keycode, code, location and modifiers of any pressed key. All processing stays in this browser sandbox."
+    },
+    "zh": {
+      "name": "Keycode 信息",
+      "description": "查找任何按下的键的javascript键代码、代码、位置和修饰符。",
+      "help": "查找任何按下的键的javascript键代码、代码、位置和修饰符。 所有处理均在当前浏览器沙箱内完成。"
+    }
+  }
+}

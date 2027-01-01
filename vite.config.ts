@@ -116,6 +116,19 @@ export default defineConfig(({ command }) => {
   return {
     base: "/",
     plugins: [plugin, react()],
+    define: {
+      fetch: "undefined",
+      XMLHttpRequest: "undefined",
+      WebSocket: "undefined",
+      EventSource: "undefined",
+      localStorage: "undefined",
+      sessionStorage: "undefined"
+    },
+    resolve: {
+      alias: {
+        tls: path.join(ROOT, "src", "shims", "tls.ts")
+      }
+    },
     server: {
       host: "0.0.0.0",
       port: 5173
@@ -137,6 +150,11 @@ export default defineConfig(({ command }) => {
     test: {
       environment: "jsdom",
       setupFiles: ["./src/test/setup.ts"],
+      server: {
+        deps: {
+          inline: ["iarna-toml-esm"]
+        }
+      },
       include: [
         "src/**/*.test.ts",
         "packages/**/*.test.ts",

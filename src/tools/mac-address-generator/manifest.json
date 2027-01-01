@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "mac-address-generator",
+  "version": "1.0.0",
+  "entry": "/plugins/mac-address-generator/index.html",
+  "category": "network",
+  "tags": [
+    "network",
+    "mac",
+    "address",
+    "generator"
+  ],
+  "icon": "Link2",
+  "featured": false,
+  "sortOrder": 650,
+  "capabilities": [
+    "clipboard.write"
+  ],
+  "i18n": {
+    "en": {
+      "name": "MAC address generator",
+      "description": "Enter the quantity and prefix. MAC addresses will be generated in your chosen case (uppercase or lowercase)",
+      "help": "Enter the quantity and prefix. MAC addresses will be generated in your chosen case (uppercase or lowercase) All processing stays in this browser sandbox."
+    },
+    "zh": {
+      "name": "MAC 地址生成器",
+      "description": "输入数量和前缀。MAC地址将以您选择的大小写（大写或小写）生成",
+      "help": "输入数量和前缀。MAC地址将以您选择的大小写（大写或小写）生成 所有处理均在当前浏览器沙箱内完成。"
+    }
+  }
+}

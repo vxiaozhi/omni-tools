@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "qr-code-generator",
+  "version": "1.0.0",
+  "entry": "/plugins/qr-code-generator/index.html",
+  "category": "images-videos",
+  "tags": [
+    "images-videos",
+    "code",
+    "generator"
+  ],
+  "icon": "Wrench",
+  "featured": false,
+  "sortOrder": 410,
+  "capabilities": [
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "QR code generator",
+      "description": "Generate a customizable QR code from text or a URL.",
+      "help": "Generate a customizable QR code from text or a URL. All processing stays in this browser sandbox."
+    },
+    "zh": {
+      "name": "二维码生成器",
+      "description": "从文本或 URL 生成可自定义的二维码。",
+      "help": "从文本或 URL 生成可自定义的二维码。 所有处理均在当前浏览器沙箱内完成。"
+    }
+  }
+}

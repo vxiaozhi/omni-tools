@@ -82,7 +82,8 @@ const server = http.createServer((req, res) => {
       if (csp) headers["Content-Security-Policy"] = csp;
     } else {
       headers["Content-Security-Policy"] =
-        "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; frame-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'";
+        "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'none'; frame-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'";
+      headers["Permissions-Policy"] = "camera=(self), microphone=(self), geolocation=()";
     }
     headers["X-Frame-Options"] = isPlugin ? "SAMEORIGIN" : "DENY";
   }

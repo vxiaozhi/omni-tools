@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "ipv6-ula-generator",
+  "version": "1.0.0",
+  "entry": "/plugins/ipv6-ula-generator/index.html",
+  "category": "network",
+  "tags": [
+    "network",
+    "ipv6",
+    "ula",
+    "generator"
+  ],
+  "icon": "Link2",
+  "featured": false,
+  "sortOrder": 660,
+  "capabilities": [
+    "clipboard.write"
+  ],
+  "i18n": {
+    "en": {
+      "name": "IPv6 ULA generator",
+      "description": "Generate your own local, non-routable IP addresses for your network according to RFC4193.",
+      "help": "Generate your own local, non-routable IP addresses for your network according to RFC4193. All processing stays in this browser sandbox."
+    },
+    "zh": {
+      "name": "IPv6 ULA生成器",
+      "description": "根据RFC4193在网络上生成您自己的本地不可路由IP地址。",
+      "help": "根据RFC4193在网络上生成您自己的本地不可路由IP地址。 所有处理均在当前浏览器沙箱内完成。"
+    }
+  }
+}

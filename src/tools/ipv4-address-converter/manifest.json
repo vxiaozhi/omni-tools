@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "ipv4-address-converter",
+  "version": "1.0.0",
+  "entry": "/plugins/ipv4-address-converter/index.html",
+  "category": "network",
+  "tags": [
+    "network",
+    "ipv4",
+    "address",
+    "converter"
+  ],
+  "icon": "Link2",
+  "featured": false,
+  "sortOrder": 620,
+  "capabilities": [
+    "clipboard.write"
+  ],
+  "i18n": {
+    "en": {
+      "name": "IPv4 address converter",
+      "description": "Convert an IP address into decimal, binary, hexadecimal, or even an IPv6 representation of it.",
+      "help": "Convert an IP address into decimal, binary, hexadecimal, or even an IPv6 representation of it. All processing stays in this browser sandbox."
+    },
+    "zh": {
+      "name": "Ipv4地址转换器",
+      "description": "在ipv6中，将ip地址转换为十进制、二进制、十六进制或事件",
+      "help": "在ipv6中，将ip地址转换为十进制、二进制、十六进制或事件 所有处理均在当前浏览器沙箱内完成。"
+    }
+  }
+}

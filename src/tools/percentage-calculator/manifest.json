@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "percentage-calculator",
+  "version": "1.0.0",
+  "entry": "/plugins/percentage-calculator/index.html",
+  "category": "math",
+  "tags": [
+    "math",
+    "percentage",
+    "calculator"
+  ],
+  "icon": "Binary",
+  "featured": false,
+  "sortOrder": 730,
+  "capabilities": [
+    "clipboard.write"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Percentage calculator",
+      "description": "Easily calculate percentages from a value to another value, or from a percentage to a value.",
+      "help": "Easily calculate percentages from a value to another value, or from a percentage to a value. All processing stays in this browser sandbox."
+    },
+    "zh": {
+      "name": "百分比计算器",
+      "description": "轻松计算从一个值到另一个值的百分比，或从百分比到值的百分比。",
+      "help": "轻松计算从一个值到另一个值的百分比，或从百分比到值的百分比。 所有处理均在当前浏览器沙箱内完成。"
+    }
+  }
+}

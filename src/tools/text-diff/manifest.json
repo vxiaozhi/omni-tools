@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "text-diff",
+  "version": "1.0.0",
+  "entry": "/plugins/text-diff/index.html",
+  "category": "text",
+  "tags": [
+    "text",
+    "diff"
+  ],
+  "icon": "Wrench",
+  "featured": false,
+  "sortOrder": 950,
+  "capabilities": [
+    "clipboard.write"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Text diff",
+      "description": "Compare two texts and see the differences between them.",
+      "help": "Compare two texts and see the differences between them. All processing stays in this browser sandbox."
+    },
+    "zh": {
+      "name": "文本比较",
+      "description": "比较两个文本并查看它们之间的差异。",
+      "help": "比较两个文本并查看它们之间的差异。 所有处理均在当前浏览器沙箱内完成。"
+    }
+  }
+}

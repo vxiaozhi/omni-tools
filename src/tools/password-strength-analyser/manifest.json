@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "password-strength-analyser",
+  "version": "1.0.0",
+  "entry": "/plugins/password-strength-analyser/index.html",
+  "category": "crypto",
+  "tags": [
+    "crypto",
+    "password",
+    "strength",
+    "analyser"
+  ],
+  "icon": "Fingerprint",
+  "featured": false,
+  "sortOrder": 180,
+  "capabilities": [],
+  "i18n": {
+    "en": {
+      "name": "Password strength analyser",
+      "description": "Discover the strength of your password with this client-side-only password strength analyser and crack time estimation tool.",
+      "help": "Discover the strength of your password with this client-side-only password strength analyser and crack time estimation tool. All processing stays in this browser sandbox."
+    },
+    "zh": {
+      "name": "密码强度分析仪",
+      "description": "使用此密码强度分析器和破解时间估计工具来发现密码的强度。",
+      "help": "使用此密码强度分析器和破解时间估计工具来发现密码的强度。 所有处理均在当前浏览器沙箱内完成。"
+    }
+  }
+}

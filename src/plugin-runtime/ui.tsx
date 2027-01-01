@@ -1,4 +1,4 @@
-import { Check, Copy, Download, FileUp } from "lucide-react";
+import { Camera, Check, Copy, Download, FileUp } from "lucide-react";
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { usePluginCapability } from "./capabilities";
@@ -51,12 +51,14 @@ export function DownloadButton({
   value,
   filename,
   label,
-  mimeType = "text/plain"
+  mimeType = "text/plain",
+  encoding = "text"
 }: {
   value: string;
   filename: string;
   label: string;
   mimeType?: string;
+  encoding?: "text" | "base64";
 }) {
   const capability = usePluginCapability("download.create");
   return (
@@ -64,7 +66,14 @@ export function DownloadButton({
       type="button"
       className="button-secondary"
       disabled={capability.pending}
-      onClick={() => void capability.request({ filename, text: value, mimeType, label })}
+      onClick={() =>
+        void capability.request({
+          filename,
+          ...(encoding === "base64" ? { base64: value } : { text: value }),
+          mimeType,
+          label
+        })
+      }
     >
       <Download size={16} />
       {capability.pending ? "Awaiting host…" : label}
@@ -75,10 +84,20 @@ export function DownloadButton({
 export function LoadFileButton({
   label,
   onText,
+  onFile,
+  mode = "text",
   accept = "text/plain,.json,.txt,.md"
 }: {
   label: string;
-  onText: (text: string, name: string) => void;
+  onText?: (text: string, name: string) => void;
+  onFile?: (result: {
+    name: string;
+    type: string;
+    size: number;
+    text?: string;
+    base64?: string;
+  }) => void;
+  mode?: "text" | "base64";
   accept?: string;
 }) {
   const capability = usePluginCapability("file.read");
@@ -88,12 +107,42 @@ export function LoadFileButton({
       className="button-secondary"
       disabled={capability.pending}
       onClick={async () => {
-        const result = await capability.request({ accept, label });
-        if (result) onText(result.text, result.name);
+        const result = await capability.request({ accept, mode, label });
+        if (!result) return;
+        if (onFile) onFile(result);
+        else if (onText) onText(result.text ?? "", result.name);
       }}
     >
       <FileUp size={16} />
       {capability.pending ? "Awaiting host…" : label}
+    </button>
+  );
+}
+
+export function CameraRecorderButton({
+  label,
+  idleLabel
+}: {
+  label: string;
+  idleLabel?: string;
+}) {
+  const capability = usePluginCapability("camera.record");
+  const [opened, setOpened] = useState(false);
+  return (
+    <button
+      type="button"
+      className="button-primary"
+      disabled={capability.pending}
+      onClick={async () => {
+        const result = await capability.request({ label });
+        if (result) {
+          setOpened(true);
+          window.setTimeout(() => setOpened(false), 2000);
+        }
+      }}
+    >
+      <Camera size={16} />
+      {capability.pending ? "Host camera panel open…" : opened ? "Camera panel closed" : (idleLabel ?? label)}
     </button>
   );
 }

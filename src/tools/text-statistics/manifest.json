@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "text-statistics",
+  "version": "1.0.0",
+  "entry": "/plugins/text-statistics/index.html",
+  "category": "text",
+  "tags": [
+    "text",
+    "statistics"
+  ],
+  "icon": "Wrench",
+  "featured": false,
+  "sortOrder": 920,
+  "capabilities": [],
+  "i18n": {
+    "en": {
+      "name": "Text statistics",
+      "description": "Get information about a text, the number of characters, the number of words, its size in bytes, ...",
+      "help": "Get information about a text, the number of characters, the number of words, its size in bytes, ... All processing stays in this browser sandbox."
+    },
+    "zh": {
+      "name": "文本统计",
+      "description": "获取有关文本、字符数、字数、大小等的信息",
+      "help": "获取有关文本、字符数、字数、大小等的信息 所有处理均在当前浏览器沙箱内完成。"
+    }
+  }
+}

@@ -16,7 +16,13 @@ export default defineConfig({
   use: {
     baseURL: "http://127.0.0.1:4173",
     trace: "retain-on-failure",
-    launchOptions: localChromium ? { executablePath: localChromium } : {}
+    launchOptions: {
+      ...(localChromium ? { executablePath: localChromium } : {}),
+      args: [
+        "--use-fake-device-for-media-stream",
+        "--use-fake-ui-for-media-stream"
+      ]
+    }
   },
   webServer: {
     command: "node scripts/serve-static.mjs",

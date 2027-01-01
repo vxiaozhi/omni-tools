@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "ipv4-subnet-calculator",
+  "version": "1.0.0",
+  "entry": "/plugins/ipv4-subnet-calculator/index.html",
+  "category": "network",
+  "tags": [
+    "network",
+    "ipv4",
+    "subnet",
+    "calculator"
+  ],
+  "icon": "Link2",
+  "featured": false,
+  "sortOrder": 610,
+  "capabilities": [
+    "clipboard.write"
+  ],
+  "i18n": {
+    "en": {
+      "name": "IPv4 subnet calculator",
+      "description": "Parse your IPv4 CIDR blocks and get all the info you need about your subnet.",
+      "help": "Parse your IPv4 CIDR blocks and get all the info you need about your subnet. All processing stays in this browser sandbox."
+    },
+    "zh": {
+      "name": "IPv4子网计算器",
+      "description": "解析IPv4 CIDR块，并获取有关子网络的所有所需信息。",
+      "help": "解析IPv4 CIDR块，并获取有关子网络的所有所需信息。 所有处理均在当前浏览器沙箱内完成。"
+    }
+  }
+}

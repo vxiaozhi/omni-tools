@@ -1,7 +1,8 @@
 OmniTools is licensed under GNU GPL version 3 or any later version
 (GPL-3.0-or-later).
 
-The initial browser tools adapt behavior and concepts from it-tools:
+Browser tools in this repository adapt behavior, concepts and test vectors
+from it-tools, including the 80 tools migrated from commit d505845:
 https://github.com/CorentinTh/it-tools
 Copyright Corentin Thomasset and it-tools contributors.
 it-tools is distributed under GNU GPL version 3.

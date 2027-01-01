@@ -12,7 +12,13 @@ test.describe("static OmniTools site", () => {
 
     await page.goto("/");
     await expect(page.locator("h1")).toContainText("Fast, private tools");
-    await expect(page.locator("[data-tool-grid] article")).toHaveCount(6);
+    await expect(page.locator("[data-tool-grid] article")).toHaveCount(86);
+
+    const catalogResponse = await page.request.get("/tools.json");
+    expect(catalogResponse.ok()).toBe(true);
+    const catalog = await catalogResponse.json();
+    expect(catalog.hostProtocol).toBe("1.1.0");
+    expect(catalog.plugins).toHaveLength(86);
 
     await page.goto("/zh/");
     await expect(page.locator("h1")).toContainText("快速、私密");
@@ -116,6 +122,13 @@ test.describe("static OmniTools site", () => {
         eventSourceBlocked = true;
       }
       const popup = window.open("https://example.com");
+      let cameraBlocked = false;
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+        stream.getTracks().forEach((track) => track.stop());
+      } catch {
+        cameraBlocked = true;
+      }
       let topBlocked = false;
       try {
         window.top.location.href = "https://example.com";
@@ -133,6 +146,7 @@ test.describe("static OmniTools site", () => {
         socketBlocked,
         externalScriptBlocked,
         eventSourceBlocked,
+        cameraBlocked,
         popup,
         topBlocked
       };
@@ -146,6 +160,7 @@ test.describe("static OmniTools site", () => {
     expect(result.socketBlocked).toBe(true);
     expect(result.externalScriptBlocked).toBe(true);
     expect(result.eventSourceBlocked).toBe(true);
+    expect(result.cameraBlocked).toBe(true);
     expect(result.popup).toBeNull();
     expect(result.topBlocked).toBe(true);
   });
@@ -192,6 +207,109 @@ test.describe("static OmniTools site", () => {
     expect(download.suggestedFilename()).toBe("omnitools-format.json");
     const saved = await download.path();
     expect(fs.readFileSync(saved!, "utf8")).toContain('"b": 2');
+  });
+
+  test("supports binary file reads and downloads with safe media MIME types", async ({ page }) => {
+    const bytes = Buffer.from("iVBORw0KGgo=", "base64");
+    await page.goto("/tools/base64-file-converter");
+    const frame = page.frameLocator('[data-omnitools-plugin-frame="base64-file-converter"]');
+    await expect(frame.getByRole("button", { name: "Choose any file" })).toBeVisible();
+    await frame.getByRole("button", { name: "Choose any file" }).click();
+    const fileTray = page.locator('[data-capability-tray="file.read"]');
+    await expect(fileTray).toBeVisible();
+    const chooserPromise = page.waitForEvent("filechooser");
+    await fileTray.locator("label").click();
+    const chooser = await chooserPromise;
+    await chooser.setFiles({
+      name: "pixel.png",
+      mimeType: "image/png",
+      buffer: bytes
+    });
+
+    await expect(frame.getByText("MIME: image/png")).toBeVisible();
+    await expect(frame.locator("img[alt=preview]")).toBeVisible();
+    await frame.getByRole("button", { name: "Download" }).first().click();
+    const downloadTray = page.locator('[data-capability-tray="download.create"]');
+    await expect(downloadTray).toBeVisible();
+    const downloadPromise = page.waitForEvent("download");
+    await downloadTray.getByRole("button", { name: "Allow download" }).click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toBe("pixel.png");
+    const saved = await download.path();
+    expect(fs.readFileSync(saved!)).toEqual(bytes);
+  });
+
+  test("keeps reference tools searchable and routes downloads through the host", async ({ page }) => {
+    await page.goto("/tools/git-memo");
+    const frame = page.frameLocator('[data-omnitools-plugin-frame="git-memo"]');
+    await expect(frame.locator("article")).toBeVisible();
+    await frame.locator("input").fill("rebase");
+    await expect(frame.locator("article")).toContainText("Rewrite safely");
+    await expect(frame.locator("article")).not.toContainText("git blame");
+    await frame.getByRole("button", { name: "Download" }).click();
+    const downloadTray = page.locator('[data-capability-tray="download.create"]');
+    await expect(downloadTray).toBeVisible();
+    const downloadPromise = page.waitForEvent("download");
+    await downloadTray.getByRole("button", { name: "Allow download" }).click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toBe("git-memo.md");
+    expect(fs.readFileSync((await download.path())!, "utf8")).toContain("git rebase -i");
+  });
+
+  test("keeps camera capture in the host panel and out of the plugin iframe", async ({
+    page,
+    context
+  }) => {
+    await context.grantPermissions(["camera", "microphone"], {
+      origin: "http://127.0.0.1:4173"
+    });
+    await page.goto("/tools/camera-recorder");
+    const frameElement = page.locator('[data-omnitools-plugin-frame="camera-recorder"]');
+    await expect(frameElement).toHaveAttribute("allow", "");
+    const frame = page.frameLocator('[data-omnitools-plugin-frame="camera-recorder"]');
+    await frame.getByRole("button", { name: "Open camera panel" }).click();
+
+    const tray = page.locator('[data-capability-tray="camera.record"]');
+    await expect(tray).toBeVisible();
+    await tray.getByRole("button", { name: "Allow camera & microphone" }).click();
+    await expect(tray.getByRole("button", { name: "Take screenshot" })).toBeVisible({
+      timeout: 10_000
+    });
+    await tray.getByRole("button", { name: "Take screenshot" }).click();
+    await expect(tray.locator('img[alt^="screenshot-"]')).toBeVisible();
+
+    await tray.getByRole("button", { name: "Start recording" }).click();
+    await page.waitForTimeout(300);
+    await tray.getByRole("button", { name: "Pause" }).click();
+    await expect(tray.getByRole("button", { name: "Resume" })).toBeVisible();
+    await page.waitForTimeout(150);
+    await tray.getByRole("button", { name: "Resume" }).click();
+    await page.waitForTimeout(150);
+    await tray.getByRole("button", { name: "Stop" }).click();
+    const videoCard = tray.locator("div.rounded-xl.bg-white:has(video)").first();
+    await expect(videoCard.locator("video")).toHaveAttribute("src", /^blob:/, {
+      timeout: 10_000
+    });
+    const clipDownloadPromise = page.waitForEvent("download");
+    await videoCard.getByRole("button", { name: "Download" }).click();
+    const clipDownload = await clipDownloadPromise;
+    expect(clipDownload.suggestedFilename()).toMatch(/^camera-.*\.webm$/);
+    await videoCard.getByRole("button", { name: "Remove" }).click();
+    await expect(tray.locator("div.rounded-xl.bg-white:has(video)")).toHaveCount(0);
+
+    const pluginFrame = page.frame({ url: /\/plugins\/camera-recorder\/index\.html/ });
+    expect(pluginFrame).not.toBeNull();
+    const cameraBlocked = await pluginFrame!.evaluate(async () => {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        stream.getTracks().forEach((track) => track.stop());
+        return false;
+      } catch {
+        return true;
+      }
+    });
+    expect(cameraBlocked).toBe(true);
+    await tray.getByRole("button", { name: "Close" }).click();
   });
 
   test("writes share state only after explicit generation and keeps social links canonical", async ({

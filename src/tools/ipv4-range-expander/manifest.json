@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "ipv4-range-expander",
+  "version": "1.0.0",
+  "entry": "/plugins/ipv4-range-expander/index.html",
+  "category": "network",
+  "tags": [
+    "network",
+    "ipv4",
+    "range",
+    "expander"
+  ],
+  "icon": "Link2",
+  "featured": false,
+  "sortOrder": 630,
+  "capabilities": [
+    "clipboard.write"
+  ],
+  "i18n": {
+    "en": {
+      "name": "IPv4 range expander",
+      "description": "Given a start and an end IPv4 address, this tool calculates a valid IPv4 subnet along with its CIDR notation.",
+      "help": "Given a start and an end IPv4 address, this tool calculates a valid IPv4 subnet along with its CIDR notation. All processing stays in this browser sandbox."
+    },
+    "zh": {
+      "name": "IPv4范围扩展器",
+      "description": "给定起始和结束IPv4地址，此工具使用其CIDR表示法计算有效的IPv4网络。",
+      "help": "给定起始和结束IPv4地址，此工具使用其CIDR表示法计算有效的IPv4网络。 所有处理均在当前浏览器沙箱内完成。"
+    }
+  }
+}

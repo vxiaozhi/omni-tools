@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "docker-run-to-docker-compose-converter",
+  "version": "1.0.0",
+  "entry": "/plugins/docker-run-to-docker-compose-converter/index.html",
+  "category": "development",
+  "tags": [
+    "development",
+    "docker",
+    "run",
+    "compose",
+    "converter"
+  ],
+  "icon": "Braces",
+  "featured": false,
+  "sortOrder": 580,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Docker run to Docker compose converter",
+      "description": "Transforms \"docker run\" commands into docker-compose files!",
+      "help": "Transforms \"docker run\" commands into docker-compose files! All processing stays in this browser sandbox."
+    },
+    "zh": {
+      "name": "Docker Run 到 docker-compose 转换器",
+      "description": "将 docker run 命令行转换为 docker-compose 文件!",
+      "help": "将 docker run 命令行转换为 docker-compose 文件! 所有处理均在当前浏览器沙箱内完成。"
+    }
+  }
+}

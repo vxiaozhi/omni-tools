@@ -11,7 +11,8 @@ permanent `pluginId` is also the canonical route segment. Required fields:
 - `schemaVersion: 1`, `hostProtocol: "1.x.y"`
 - `pluginId`, semantic `version`, and `/plugins/<pluginId>/index.html` entry
 - `category`, `tags`, `icon`, `featured`, `sortOrder`
-- `capabilities` from `file.read`, `clipboard.write`, `download.create`
+- `capabilities` from `file.read`, `clipboard.write`, `download.create`,
+  `camera.record`
 - `i18n.en` and `i18n.zh` name, description, help, plus optional per-locale SEO
 
 The JSON Schema is at
@@ -20,9 +21,12 @@ The JSON Schema is at
 ## Tool UI
 
 Use `usePluginLocale()` for localized copy and `usePluginShareState()` instead
-of URL or storage APIs. Use `CopyButton`, `DownloadButton`, or
-`LoadFileButton` from `src/plugin-runtime/ui.tsx` for host-mediated
-capabilities. Never call `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource`,
+of URL or storage APIs. Use `CopyButton`, `DownloadButton`, `LoadFileButton`,
+or `CameraRecorderButton` from `src/plugin-runtime/ui.tsx` for host-mediated
+capabilities. Binary file reads and downloads use Base64 payloads with the
+host's 10 MB bound. Camera capture always runs in the host permission panel;
+plugin iframes keep `allow=""`. Never call `fetch`, `XMLHttpRequest`,
+`WebSocket`, `EventSource`,
 `localStorage`, `sessionStorage`, `document.cookie`, `window.parent.document`,
 or `window.top` from a plugin.
 

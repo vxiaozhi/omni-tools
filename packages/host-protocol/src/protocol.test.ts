@@ -9,6 +9,10 @@ import {
 } from "./index";
 
 describe("hostProtocol 1.x", () => {
+  it("advertises the 1.1 capability revision", () => {
+    expect(HOST_PROTOCOL_VERSION).toBe("1.1.0");
+  });
+
   it("validates plugin manifests", () => {
     const manifest = {
       schemaVersion: PLUGIN_MANIFEST_SCHEMA_VERSION,
@@ -28,6 +32,7 @@ describe("hostProtocol 1.x", () => {
       }
     };
     expect(validatePluginManifest(manifest)).toEqual([]);
+    expect(validatePluginManifest({ ...manifest, capabilities: ["camera.record"] })).toEqual([]);
     expect(validatePluginManifest({ ...manifest, hostProtocol: "2.0.0" })).not.toEqual([]);
     expect(validatePluginManifest({ ...manifest, capabilities: ["network.any"] })).not.toEqual([]);
   });
