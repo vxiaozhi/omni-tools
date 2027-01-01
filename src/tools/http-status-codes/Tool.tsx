@@ -1,7 +1,7 @@
 import { useDeferredValue, useState } from "react";
 import messages from "./messages.json";
 import { usePluginLocale } from "../../plugin-runtime/context";
-import { CopyButton } from "../../plugin-runtime/ui";
+import { CopyButton, DownloadButton } from "../../plugin-runtime/ui";
 import { searchHttpStatusCodes } from "./logic";
 
 export default function HttpStatusCodesTool() {
@@ -11,6 +11,16 @@ export default function HttpStatusCodesTool() {
   const [query, setQuery] = useState("");
   const deferredQuery = useDeferredValue(query);
   const categories = searchHttpStatusCodes(deferredQuery);
+  const downloadText = categories
+    .flatMap(({ category, codes }) => [
+      `## ${category}`,
+      ...codes.map(
+        (entry) =>
+          `${entry.code} ${entry.name}: ${entry.description}${entry.type !== "HTTP" ? ` For ${entry.type}.` : ""}`
+      ),
+      ""
+    ])
+    .join("\n");
 
   return (
     <div className="space-y-6">
@@ -27,6 +37,13 @@ export default function HttpStatusCodesTool() {
         <p className="text-sm text-slate-500">
           {zh ? "支持 HTTP 与 WebDAV 状态码。" : "Includes HTTP and WebDAV status codes."}
         </p>
+        <div className="flex justify-end">
+          <DownloadButton
+            value={downloadText}
+            filename="http-status-codes.txt"
+            label={copy.download}
+          />
+        </div>
       </div>
       {categories.length === 0 ? (
         <div className="panel p-8 text-center text-slate-500">{zh ? "没有匹配的状态码。" : "No matching status codes."}</div>

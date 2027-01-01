@@ -239,6 +239,23 @@ test.describe("static OmniTools site", () => {
     expect(fs.readFileSync(saved!)).toEqual(bytes);
   });
 
+  test("keeps reference tools searchable and routes downloads through the host", async ({ page }) => {
+    await page.goto("/tools/git-memo");
+    const frame = page.frameLocator('[data-omnitools-plugin-frame="git-memo"]');
+    await expect(frame.locator("article")).toBeVisible();
+    await frame.locator("input").fill("rebase");
+    await expect(frame.locator("article")).toContainText("Rewrite safely");
+    await expect(frame.locator("article")).not.toContainText("git blame");
+    await frame.getByRole("button", { name: "Download" }).click();
+    const downloadTray = page.locator('[data-capability-tray="download.create"]');
+    await expect(downloadTray).toBeVisible();
+    const downloadPromise = page.waitForEvent("download");
+    await downloadTray.getByRole("button", { name: "Allow download" }).click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toBe("git-memo.md");
+    expect(fs.readFileSync((await download.path())!, "utf8")).toContain("git rebase -i");
+  });
+
   test("keeps camera capture in the host panel and out of the plugin iframe", async ({
     page,
     context

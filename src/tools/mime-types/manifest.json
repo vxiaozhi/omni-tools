@@ -14,7 +14,8 @@
   "featured": false,
   "sortOrder": 370,
   "capabilities": [
-    "clipboard.write"
+    "clipboard.write",
+    "download.create"
   ],
   "i18n": {
     "en": {

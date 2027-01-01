@@ -13,7 +13,10 @@
   "icon": "Braces",
   "featured": false,
   "sortOrder": 510,
-  "capabilities": [],
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
   "i18n": {
     "en": {
       "name": "Git cheatsheet",
