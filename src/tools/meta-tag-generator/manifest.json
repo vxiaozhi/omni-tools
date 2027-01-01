@@ -4,7 +4,7 @@
   "pluginId": "meta-tag-generator",
   "version": "1.0.0",
   "entry": "/plugins/meta-tag-generator/index.html",
-  "category": "web",
+  "category": "development",
   "tags": [
     "web",
     "meta",

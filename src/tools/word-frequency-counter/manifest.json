@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "word-frequency-counter",
+  "version": "1.0.0",
+  "entry": "/plugins/word-frequency-counter/index.html",
+  "category": "text",
+  "tags": [
+    "text",
+    "word",
+    "frequency",
+    "counter"
+  ],
+  "icon": "Wrench",
+  "featured": false,
+  "sortOrder": 2088,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Word frequency counter",
+      "description": "Rank the most frequent words in local text.",
+      "help": "Rank the most frequent words in local text. All calculations and transformations run locally in this browser sandbox."
+    },
+    "zh": {
+      "name": "词频统计器",
+      "description": "统计并排序本地文本中的高频词。",
+      "help": "统计并排序本地文本中的高频词。 全部计算与转换均在当前浏览器沙箱内完成。"
+    }
+  }
+}

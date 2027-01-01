@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "risk-register-template",
+  "version": "1.0.0",
+  "entry": "/plugins/risk-register-template/index.html",
+  "category": "productivity",
+  "tags": [
+    "productivity",
+    "risk",
+    "register",
+    "template"
+  ],
+  "icon": "Wrench",
+  "featured": false,
+  "sortOrder": 2407,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Risk register entry",
+      "description": "Generate a structured risk register entry from local fields.",
+      "help": "Generate a structured risk register entry from local fields. All calculations and transformations run locally in this browser sandbox."
+    },
+    "zh": {
+      "name": "风险登记模板",
+      "description": "通过本地字段生成风险登记模板。",
+      "help": "通过本地字段生成风险登记模板。 全部计算与转换均在当前浏览器沙箱内完成。"
+    }
+  }
+}

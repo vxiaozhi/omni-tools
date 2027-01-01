@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "emergency-fund-calculator",
+  "version": "1.0.0",
+  "entry": "/plugins/emergency-fund-calculator/index.html",
+  "category": "finance",
+  "tags": [
+    "finance",
+    "emergency",
+    "fund",
+    "calculator"
+  ],
+  "icon": "Hash",
+  "featured": false,
+  "sortOrder": 2264,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Emergency fund calculator",
+      "description": "Estimate an emergency fund target and current gap.",
+      "help": "Estimate an emergency fund target and current gap. All calculations and transformations run locally in this browser sandbox."
+    },
+    "zh": {
+      "name": "应急基金计算器",
+      "description": "应急基金计算器，全部计算在浏览器本地完成。",
+      "help": "应急基金计算器，全部计算在浏览器本地完成。 全部计算与转换均在当前浏览器沙箱内完成。"
+    }
+  }
+}

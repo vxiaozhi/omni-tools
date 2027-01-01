@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "triangle-area-heron",
+  "version": "1.0.0",
+  "entry": "/plugins/triangle-area-heron/index.html",
+  "category": "math",
+  "tags": [
+    "math",
+    "triangle",
+    "area",
+    "heron"
+  ],
+  "icon": "Hash",
+  "featured": false,
+  "sortOrder": 2237,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Triangle area calculator",
+      "description": "Calculate area and perimeter from three side lengths.",
+      "help": "Calculate area and perimeter from three side lengths. All calculations and transformations run locally in this browser sandbox."
+    },
+    "zh": {
+      "name": "三角形面积计算器",
+      "description": "根据三条边长计算面积和周长。",
+      "help": "根据三条边长计算面积和周长。 全部计算与转换均在当前浏览器沙箱内完成。"
+    }
+  }
+}

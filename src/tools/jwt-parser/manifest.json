@@ -4,7 +4,7 @@
   "pluginId": "jwt-parser",
   "version": "1.0.0",
   "entry": "/plugins/jwt-parser/index.html",
-  "category": "web",
+  "category": "security",
   "tags": [
     "web",
     "jwt",

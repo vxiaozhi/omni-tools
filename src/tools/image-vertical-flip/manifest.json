@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "image-vertical-flip",
+  "version": "1.0.0",
+  "entry": "/plugins/image-vertical-flip/index.html",
+  "category": "images-media",
+  "tags": [
+    "images-media",
+    "image",
+    "vertical",
+    "flip"
+  ],
+  "icon": "Wrench",
+  "featured": false,
+  "sortOrder": 2357,
+  "capabilities": [
+    "file.read",
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Flip image vertically",
+      "description": "Mirror an image top to bottom.",
+      "help": "Mirror an image top to bottom. All calculations and transformations run locally in this browser sandbox."
+    },
+    "zh": {
+      "name": "垂直翻转图片",
+      "description": "垂直翻转图片，图片只在本页浏览器内存中处理。",
+      "help": "垂直翻转图片，图片只在本页浏览器内存中处理。 全部计算与转换均在当前浏览器沙箱内完成。"
+    }
+  }
+}

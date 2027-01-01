@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "unicode-escape-encoder",
+  "version": "1.0.0",
+  "entry": "/plugins/unicode-escape-encoder/index.html",
+  "category": "encoding",
+  "tags": [
+    "encoding",
+    "unicode",
+    "escape",
+    "encoder"
+  ],
+  "icon": "Binary",
+  "featured": false,
+  "sortOrder": 2160,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Unicode escape encoder",
+      "description": "Encode text fully in the browser using Unicode escape.",
+      "help": "Encode text fully in the browser using Unicode escape. All calculations and transformations run locally in this browser sandbox."
+    },
+    "zh": {
+      "name": "Unicode 转义编码器",
+      "description": "在浏览器本地使用Unicode escape处理文本。",
+      "help": "在浏览器本地使用Unicode escape处理文本。 全部计算与转换均在当前浏览器沙箱内完成。"
+    }
+  }
+}

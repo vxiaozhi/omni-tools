@@ -4,7 +4,7 @@
   "pluginId": "wifi-qr-code-generator",
   "version": "1.0.0",
   "entry": "/plugins/wifi-qr-code-generator/index.html",
-  "category": "images-videos",
+  "category": "images-media",
   "tags": [
     "images-videos",
     "wifi",

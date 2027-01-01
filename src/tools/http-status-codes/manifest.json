@@ -4,7 +4,7 @@
   "pluginId": "http-status-codes",
   "version": "1.0.0",
   "entry": "/plugins/http-status-codes/index.html",
-  "category": "web",
+  "category": "development",
   "tags": [
     "web",
     "http",

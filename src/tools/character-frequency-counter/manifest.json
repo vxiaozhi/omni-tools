@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "character-frequency-counter",
+  "version": "1.0.0",
+  "entry": "/plugins/character-frequency-counter/index.html",
+  "category": "text",
+  "tags": [
+    "text",
+    "character",
+    "frequency",
+    "counter"
+  ],
+  "icon": "Wrench",
+  "featured": false,
+  "sortOrder": 2089,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Character frequency counter",
+      "description": "Rank the most frequent non-whitespace characters.",
+      "help": "Rank the most frequent non-whitespace characters. All calculations and transformations run locally in this browser sandbox."
+    },
+    "zh": {
+      "name": "字符频率统计器",
+      "description": "统计非空白字符出现频率并排序。",
+      "help": "统计非空白字符出现频率并排序。 全部计算与转换均在当前浏览器沙箱内完成。"
+    }
+  }
+}

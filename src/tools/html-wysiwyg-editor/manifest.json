@@ -4,7 +4,7 @@
   "pluginId": "html-wysiwyg-editor",
   "version": "1.0.0",
   "entry": "/plugins/html-wysiwyg-editor/index.html",
-  "category": "web",
+  "category": "productivity",
   "tags": [
     "web",
     "html",

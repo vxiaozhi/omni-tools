@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "linux-signal-reference",
+  "version": "1.0.0",
+  "entry": "/plugins/linux-signal-reference/index.html",
+  "category": "development",
+  "tags": [
+    "development",
+    "linux",
+    "signal",
+    "reference"
+  ],
+  "icon": "Braces",
+  "featured": false,
+  "sortOrder": 2004,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Linux signal reference",
+      "description": "Search a compact offline reference for linux signal reference.",
+      "help": "Search a compact offline reference for linux signal reference. All calculations and transformations run locally in this browser sandbox."
+    },
+    "zh": {
+      "name": "Linux 信号速查",
+      "description": "离线搜索Linux 信号速查。",
+      "help": "离线搜索Linux 信号速查。 全部计算与转换均在当前浏览器沙箱内完成。"
+    }
+  }
+}

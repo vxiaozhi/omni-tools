@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "octal-decoder",
+  "version": "1.0.0",
+  "entry": "/plugins/octal-decoder/index.html",
+  "category": "encoding",
+  "tags": [
+    "encoding",
+    "octal",
+    "decoder"
+  ],
+  "icon": "Binary",
+  "featured": false,
+  "sortOrder": 2157,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Octal decoder",
+      "description": "Decode text fully in the browser using Octal.",
+      "help": "Decode text fully in the browser using Octal. All calculations and transformations run locally in this browser sandbox."
+    },
+    "zh": {
+      "name": "八进制解码器",
+      "description": "在浏览器本地使用Octal处理文本。",
+      "help": "在浏览器本地使用Octal处理文本。 全部计算与转换均在当前浏览器沙箱内完成。"
+    }
+  }
+}

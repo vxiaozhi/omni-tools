@@ -4,7 +4,7 @@
   "pluginId": "chronometer",
   "version": "1.0.0",
   "entry": "/plugins/chronometer/index.html",
-  "category": "measurement",
+  "category": "time",
   "tags": [
     "measurement",
     "chronometer"

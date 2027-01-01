@@ -4,7 +4,7 @@
   "pluginId": "camera-recorder",
   "version": "1.0.0",
   "entry": "/plugins/camera-recorder/index.html",
-  "category": "images-videos",
+  "category": "images-media",
   "tags": [
     "images-videos",
     "camera",

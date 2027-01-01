@@ -4,7 +4,7 @@
   "pluginId": "pdf-signature-checker",
   "version": "1.0.0",
   "entry": "/plugins/pdf-signature-checker/index.html",
-  "category": "crypto",
+  "category": "security",
   "tags": [
     "crypto",
     "pdf",

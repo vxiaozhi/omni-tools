@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "coin-flip",
+  "version": "1.0.0",
+  "entry": "/plugins/coin-flip/index.html",
+  "category": "generator",
+  "tags": [
+    "generator",
+    "coin",
+    "flip"
+  ],
+  "icon": "Hash",
+  "featured": false,
+  "sortOrder": 2335,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Coin flip",
+      "description": "Generate coin flip locally with browser randomness.",
+      "help": "Generate coin flip locally with browser randomness. All calculations and transformations run locally in this browser sandbox."
+    },
+    "zh": {
+      "name": "硬币正反面",
+      "description": "使用浏览器本地随机源生成硬币正反面。",
+      "help": "使用浏览器本地随机源生成硬币正反面。 全部计算与转换均在当前浏览器沙箱内完成。"
+    }
+  }
+}

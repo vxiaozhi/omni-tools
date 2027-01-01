@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "changelog-entry-template",
+  "version": "1.0.0",
+  "entry": "/plugins/changelog-entry-template/index.html",
+  "category": "development",
+  "tags": [
+    "development",
+    "changelog",
+    "entry",
+    "template"
+  ],
+  "icon": "Braces",
+  "featured": false,
+  "sortOrder": 2033,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Changelog entry generator",
+      "description": "Fill a locally generated changelog entry generator from reusable fields.",
+      "help": "Fill a locally generated changelog entry generator from reusable fields. All calculations and transformations run locally in this browser sandbox."
+    },
+    "zh": {
+      "name": "变更日志条目生成器",
+      "description": "通过字段在本地生成变更日志条目生成器。",
+      "help": "通过字段在本地生成变更日志条目生成器。 全部计算与转换均在当前浏览器沙箱内完成。"
+    }
+  }
+}

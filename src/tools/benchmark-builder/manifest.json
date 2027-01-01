@@ -4,7 +4,7 @@
   "pluginId": "benchmark-builder",
   "version": "1.0.0",
   "entry": "/plugins/benchmark-builder/index.html",
-  "category": "measurement",
+  "category": "development",
   "tags": [
     "measurement",
     "benchmark",

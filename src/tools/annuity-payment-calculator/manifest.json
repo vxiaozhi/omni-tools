@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "annuity-payment-calculator",
+  "version": "1.0.0",
+  "entry": "/plugins/annuity-payment-calculator/index.html",
+  "category": "finance",
+  "tags": [
+    "finance",
+    "annuity",
+    "payment",
+    "calculator"
+  ],
+  "icon": "Hash",
+  "featured": false,
+  "sortOrder": 2250,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Annuity payment calculator",
+      "description": "Calculate a level payment for a present value.",
+      "help": "Calculate a level payment for a present value. All calculations and transformations run locally in this browser sandbox."
+    },
+    "zh": {
+      "name": "年金支付计算器",
+      "description": "年金支付计算器，全部计算在浏览器本地完成。",
+      "help": "年金支付计算器，全部计算在浏览器本地完成。 全部计算与转换均在当前浏览器沙箱内完成。"
+    }
+  }
+}

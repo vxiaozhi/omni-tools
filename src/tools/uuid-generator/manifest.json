@@ -4,7 +4,7 @@
   "pluginId": "uuid-generator",
   "version": "1.0.0",
   "entry": "/plugins/uuid-generator/index.html",
-  "category": "developer",
+  "category": "development",
   "tags": ["uuid", "guid", "random"],
   "icon": "Fingerprint",
   "featured": false,

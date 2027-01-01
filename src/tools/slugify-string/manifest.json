@@ -4,7 +4,7 @@
   "pluginId": "slugify-string",
   "version": "1.0.0",
   "entry": "/plugins/slugify-string/index.html",
-  "category": "web",
+  "category": "text",
   "tags": [
     "web",
     "slugify",

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "json-sql-table-generator",
+  "version": "1.0.0",
+  "entry": "/plugins/json-sql-table-generator/index.html",
+  "category": "data",
+  "tags": [
+    "data",
+    "json",
+    "sql",
+    "table",
+    "generator"
+  ],
+  "icon": "Braces",
+  "featured": false,
+  "sortOrder": 2097,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "JSON to SQL table generator",
+      "description": "Convert or inspect structured data with a browser-local json to sql table generator.",
+      "help": "Convert or inspect structured data with a browser-local json to sql table generator. All calculations and transformations run locally in this browser sandbox."
+    },
+    "zh": {
+      "name": "JSON 转 SQL 建表语句",
+      "description": "在浏览器本地完成JSON 转 SQL 建表语句。",
+      "help": "在浏览器本地完成JSON 转 SQL 建表语句。 全部计算与转换均在当前浏览器沙箱内完成。"
+    }
+  }
+}

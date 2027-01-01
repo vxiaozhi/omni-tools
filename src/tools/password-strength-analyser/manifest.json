@@ -4,7 +4,7 @@
   "pluginId": "password-strength-analyser",
   "version": "1.0.0",
   "entry": "/plugins/password-strength-analyser/index.html",
-  "category": "crypto",
+  "category": "security",
   "tags": [
     "crypto",
     "password",

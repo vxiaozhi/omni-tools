@@ -1,6 +1,6 @@
 {
   "name": "omni-tools",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "workspaces": [
@@ -23,6 +23,7 @@
     "lint": "npm run typecheck && node scripts/check-tools.mjs && node scripts/check-boundary.mjs",
     "check:dco": "node scripts/check-dco.mjs",
     "tools:sync": "node scripts/sync-tools.mjs",
+    "tools:check-expansion": "node scripts/generate-expanded-tools.mjs --check",
     "release": "npm run build && node scripts/release.mjs",
     "verify:extension": "node scripts/verify-extension.mjs"
   },

@@ -4,7 +4,7 @@
   "pluginId": "encryption",
   "version": "1.0.0",
   "entry": "/plugins/encryption/index.html",
-  "category": "crypto",
+  "category": "security",
   "tags": [
     "crypto",
     "encryption"

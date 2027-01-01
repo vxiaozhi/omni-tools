@@ -149,6 +149,9 @@ export default defineConfig(({ command }) => {
     },
     test: {
       environment: "jsdom",
+      pool: "threads",
+      isolate: false,
+      maxWorkers: 4,
       setupFiles: ["./src/test/setup.ts"],
       server: {
         deps: {

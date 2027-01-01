@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "moving-box-estimator",
+  "version": "1.0.0",
+  "entry": "/plugins/moving-box-estimator/index.html",
+  "category": "life",
+  "tags": [
+    "life",
+    "moving",
+    "box",
+    "estimator"
+  ],
+  "icon": "Wrench",
+  "featured": false,
+  "sortOrder": 2448,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Moving box estimator",
+      "description": "Calculate moving box estimator locally.",
+      "help": "Calculate moving box estimator locally. All calculations and transformations run locally in this browser sandbox."
+    },
+    "zh": {
+      "name": "搬家纸箱估算器",
+      "description": "在浏览器本地完成搬家纸箱估算器。",
+      "help": "在浏览器本地完成搬家纸箱估算器。 全部计算与转换均在当前浏览器沙箱内完成。"
+    }
+  }
+}

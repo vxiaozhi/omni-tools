@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "json-python-model-generator",
+  "version": "1.0.0",
+  "entry": "/plugins/json-python-model-generator/index.html",
+  "category": "data",
+  "tags": [
+    "data",
+    "json",
+    "python",
+    "model",
+    "generator"
+  ],
+  "icon": "Braces",
+  "featured": false,
+  "sortOrder": 2096,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "JSON to Python model generator",
+      "description": "Convert or inspect structured data with a browser-local json to python model generator.",
+      "help": "Convert or inspect structured data with a browser-local json to python model generator. All calculations and transformations run locally in this browser sandbox."
+    },
+    "zh": {
+      "name": "JSON 转 Python 模型",
+      "description": "在浏览器本地完成JSON 转 Python 模型。",
+      "help": "在浏览器本地完成JSON 转 Python 模型。 全部计算与转换均在当前浏览器沙箱内完成。"
+    }
+  }
+}
