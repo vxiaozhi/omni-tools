@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 64" role="img" aria-labelledby="title desc">
+  <title id="title">OmniTools</title>
+  <desc id="desc">The color OmniTools loop mark beside a two-tone custom geometric OmniTools wordmark.</desc>
+  <rect width="64" height="64" rx="16" fill="#17212B" />
+  <g
+    fill="none"
+    stroke-width="7"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path stroke="#22D3EE" d="M18 27V25C18 21.134 21.134 18 25 18H27" />
+    <path stroke="#2F80ED" d="M37 18H39C42.866 18 46 21.134 46 25V27" />
+    <path stroke="#7C5CFC" d="M46 37V39C46 42.866 42.866 46 39 46H37" />
+    <path stroke="#EC4899" d="M27 46H25C21.134 46 18 42.866 18 39V37" />
+  </g>
+  <g
+    fill="none"
+    stroke-width="5.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <g stroke="#176FCA">
+      <circle cx="95" cy="32" r="13" />
+      <path d="M118 45V29" />
+      <path d="M118 35C118 29.8 121.2 26 126 26C130.4 26 133 29.3 133 35V45" />
+      <path d="M133 35C133 29.8 136.2 26 141 26C145.4 26 148 29.3 148 35V45" />
+      <path d="M160 45V29" />
+      <path d="M160 35C160 29.8 163 26 167.5 26C173 26 176 29.5 176 35V45" />
+      <path d="M187 29V45" />
+    </g>
+    <g stroke="#17212B">
+      <path d="M201 19H228" />
+      <path d="M214.5 19V45" />
+      <rect x="238" y="26" width="22" height="19" rx="9.5" />
+      <rect x="270" y="26" width="22" height="19" rx="9.5" />
+      <path d="M301 19V45" />
+      <path d="M326 30.5C325 27.5 322.5 26 319 26C315 26 312 28.3 312 31.5C312 34.5 314.5 36 318 36.8L321 37.5C324 38.2 326 39.8 326 42C326 44.2 323 45.5 319 45.5C315 45.5 312 44 310.5 41" />
+    </g>
+  </g>
+  <circle cx="187" cy="19" r="3.6" fill="#EC4899" />
+</svg>
