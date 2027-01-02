@@ -251,6 +251,11 @@ function hostHtml({ locale, manifest, routeKey }) {
     <meta data-omnitools-og="description" property="og:description" content="${escapeHtml(seo.description)}" />
     <meta property="og:type" content="website" />
     <meta data-omnitools-og="url" property="og:url" content="${escapeHtml(canonical)}" />
+    <link rel="icon" type="image/svg+xml" href="/assets/brand/omnitools-mark.svg" />
+    <link rel="icon" type="image/x-icon" href="/assets/brand/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="/assets/brand/site.webmanifest.json" />
+    <meta name="theme-color" content="#176FCA" />
     <!-- OMNITOOLS_HEAD -->
   </head>
   <body>
