@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "morse-code-encoder",
+  "version": "1.0.0",
+  "entry": "/plugins/morse-code-encoder/index.html",
+  "category": "encoding",
+  "tags": [
+    "encoding",
+    "morse",
+    "code",
+    "encoder"
+  ],
+  "icon": "Binary",
+  "featured": false,
+  "sortOrder": 2164,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Morse code encoder",
+      "description": "Encode text fully in the browser using Morse code.",
+      "help": "Encode text fully in the browser using Morse code. All calculations and transformations run locally in this browser sandbox."
+    },
+    "zh": {
+      "name": "摩尔斯电码编码器",
+      "description": "在浏览器本地使用Morse code处理文本。",
+      "help": "在浏览器本地使用Morse code处理文本。 全部计算与转换均在当前浏览器沙箱内完成。"
+    }
+  }
+}

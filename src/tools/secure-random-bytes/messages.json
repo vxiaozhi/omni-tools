@@ -1,0 +1,12 @@
+{
+  "en": {
+    "copy": "Copy result",
+    "download": "Download result",
+    "regenerate": "Generate again"
+  },
+  "zh": {
+    "copy": "复制结果",
+    "download": "下载结果",
+    "regenerate": "重新生成"
+  }
+}

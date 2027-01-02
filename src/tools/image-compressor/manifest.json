@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "image-compressor",
+  "version": "1.0.0",
+  "entry": "/plugins/image-compressor/index.html",
+  "category": "images-media",
+  "tags": [
+    "images-media",
+    "image",
+    "compressor"
+  ],
+  "icon": "Wrench",
+  "featured": false,
+  "sortOrder": 2352,
+  "capabilities": [
+    "file.read",
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Image compressor",
+      "description": "Re-encode an image locally with adjustable quality.",
+      "help": "Re-encode an image locally with adjustable quality. All calculations and transformations run locally in this browser sandbox."
+    },
+    "zh": {
+      "name": "图片压缩器",
+      "description": "图片压缩器，图片只在本页浏览器内存中处理。",
+      "help": "图片压缩器，图片只在本页浏览器内存中处理。 全部计算与转换均在当前浏览器沙箱内完成。"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "magic-eight-ball",
+  "version": "1.0.0",
+  "entry": "/plugins/magic-eight-ball/index.html",
+  "category": "fun",
+  "tags": [
+    "fun",
+    "magic",
+    "eight",
+    "ball"
+  ],
+  "icon": "Wrench",
+  "featured": false,
+  "sortOrder": 2477,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Magic 8-ball",
+      "description": "Use a browser-local magic 8-ball with no tracking or network calls.",
+      "help": "Use a browser-local magic 8-ball with no tracking or network calls. All calculations and transformations run locally in this browser sandbox."
+    },
+    "zh": {
+      "name": "神奇八号球",
+      "description": "使用本地神奇八号球，不追踪、不联网。",
+      "help": "使用本地神奇八号球，不追踪、不联网。 全部计算与转换均在当前浏览器沙箱内完成。"
+    }
+  }
+}

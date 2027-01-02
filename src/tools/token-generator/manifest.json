@@ -4,7 +4,7 @@
   "pluginId": "token-generator",
   "version": "1.0.0",
   "entry": "/plugins/token-generator/index.html",
-  "category": "crypto",
+  "category": "security",
   "tags": [
     "crypto",
     "token",

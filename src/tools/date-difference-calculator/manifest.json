@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "date-difference-calculator",
+  "version": "1.0.0",
+  "entry": "/plugins/date-difference-calculator/index.html",
+  "category": "time",
+  "tags": [
+    "time",
+    "date",
+    "difference",
+    "calculator"
+  ],
+  "icon": "Clock3",
+  "featured": false,
+  "sortOrder": 2208,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Date difference calculator",
+      "description": "Compute date difference calculator entirely in the browser.",
+      "help": "Compute date difference calculator entirely in the browser. All calculations and transformations run locally in this browser sandbox."
+    },
+    "zh": {
+      "name": "日期差计算器",
+      "description": "在浏览器本地完成日期差计算器。",
+      "help": "在浏览器本地完成日期差计算器。 全部计算与转换均在当前浏览器沙箱内完成。"
+    }
+  }
+}

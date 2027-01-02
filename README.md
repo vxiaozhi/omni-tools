@@ -56,10 +56,12 @@ Read [the architecture](docs/architecture.md) and
 
 ## First-party tools
 
-The catalog contains 86 pure-browser utilities across crypto, converters, web
-development, images and video, network tooling, math, measurement, text, and
-data. It includes the original six OmniTools utilities and the remaining 80
-utilities migrated from it-tools.
+The catalog contains 586 pure-browser utilities across development, text,
+data, converters, encoding, security, network tooling, time, math, finance,
+business, design, generators, images and media, productivity, AI prompts,
+health, life, education, and fun. It includes the original six OmniTools
+utilities, the remaining 80 utilities migrated from it-tools, and 500
+independently implemented tools selected from the VXIA-15 reference sources.
 
 ## Verification
 

@@ -4,7 +4,7 @@
   "pluginId": "bip39-generator",
   "version": "1.0.0",
   "entry": "/plugins/bip39-generator/index.html",
-  "category": "crypto",
+  "category": "security",
   "tags": [
     "crypto",
     "bip39",

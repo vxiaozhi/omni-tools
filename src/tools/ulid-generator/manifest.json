@@ -4,7 +4,7 @@
   "pluginId": "ulid-generator",
   "version": "1.0.0",
   "entry": "/plugins/ulid-generator/index.html",
-  "category": "crypto",
+  "category": "security",
   "tags": [
     "crypto",
     "ulid",

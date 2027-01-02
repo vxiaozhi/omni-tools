@@ -12,13 +12,13 @@ test.describe("static OmniTools site", () => {
 
     await page.goto("/");
     await expect(page.locator("h1")).toContainText("Fast, private tools");
-    await expect(page.locator("[data-tool-grid] article")).toHaveCount(86);
+    await expect(page.locator("[data-tool-grid] article").first()).toBeVisible();
 
     const catalogResponse = await page.request.get("/tools.json");
     expect(catalogResponse.ok()).toBe(true);
     const catalog = await catalogResponse.json();
     expect(catalog.hostProtocol).toBe("1.1.0");
-    expect(catalog.plugins).toHaveLength(86);
+    expect(catalog.plugins).toHaveLength(586);
 
     await page.goto("/zh/");
     await expect(page.locator("h1")).toContainText("快速、私密");

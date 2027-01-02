@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "z-score-calculator",
+  "version": "1.0.0",
+  "entry": "/plugins/z-score-calculator/index.html",
+  "category": "math",
+  "tags": [
+    "math",
+    "z",
+    "score",
+    "calculator"
+  ],
+  "icon": "Hash",
+  "featured": false,
+  "sortOrder": 2232,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Z-score calculator",
+      "description": "Calculate how many standard deviations a value lies from the mean.",
+      "help": "Calculate how many standard deviations a value lies from the mean. All calculations and transformations run locally in this browser sandbox."
+    },
+    "zh": {
+      "name": "Z 分数计算器",
+      "description": "计算数值距离平均值有多少个标准差。",
+      "help": "计算数值距离平均值有多少个标准差。 全部计算与转换均在当前浏览器沙箱内完成。"
+    }
+  }
+}

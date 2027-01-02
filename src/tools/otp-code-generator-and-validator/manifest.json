@@ -4,7 +4,7 @@
   "pluginId": "otp-code-generator-and-validator",
   "version": "1.0.0",
   "entry": "/plugins/otp-code-generator-and-validator/index.html",
-  "category": "web",
+  "category": "security",
   "tags": [
     "web",
     "otp",

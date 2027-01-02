@@ -4,7 +4,7 @@
   "pluginId": "url-parser",
   "version": "1.0.0",
   "entry": "/plugins/url-parser/index.html",
-  "category": "web",
+  "category": "development",
   "tags": [
     "web",
     "url",

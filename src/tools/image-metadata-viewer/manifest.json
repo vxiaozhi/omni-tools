@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "image-metadata-viewer",
+  "version": "1.0.0",
+  "entry": "/plugins/image-metadata-viewer/index.html",
+  "category": "images-media",
+  "tags": [
+    "images-media",
+    "image",
+    "metadata",
+    "viewer"
+  ],
+  "icon": "Wrench",
+  "featured": false,
+  "sortOrder": 2378,
+  "capabilities": [
+    "file.read",
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Local image metadata viewer",
+      "description": "Inspect local dimensions, MIME type, aspect ratio, and estimated bytes.",
+      "help": "Inspect local dimensions, MIME type, aspect ratio, and estimated bytes. All calculations and transformations run locally in this browser sandbox."
+    },
+    "zh": {
+      "name": "本地图片元数据查看器",
+      "description": "本地图片元数据查看器，图片只在本页浏览器内存中处理。",
+      "help": "本地图片元数据查看器，图片只在本页浏览器内存中处理。 全部计算与转换均在当前浏览器沙箱内完成。"
+    }
+  }
+}

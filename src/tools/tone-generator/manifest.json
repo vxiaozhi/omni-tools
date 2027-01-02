@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "tone-generator",
+  "version": "1.0.0",
+  "entry": "/plugins/tone-generator/index.html",
+  "category": "images-media",
+  "tags": [
+    "images-media",
+    "tone",
+    "generator"
+  ],
+  "icon": "Wrench",
+  "featured": false,
+  "sortOrder": 2379,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Audio tone generator",
+      "description": "Generate a downloadable audio tone generator as PCM WAV in the browser.",
+      "help": "Generate a downloadable audio tone generator as PCM WAV in the browser. All calculations and transformations run locally in this browser sandbox."
+    },
+    "zh": {
+      "name": "音频测试音生成器",
+      "description": "在浏览器本地生成可下载的音频测试音生成器（PCM WAV）。",
+      "help": "在浏览器本地生成可下载的音频测试音生成器（PCM WAV）。 全部计算与转换均在当前浏览器沙箱内完成。"
+    }
+  }
+}

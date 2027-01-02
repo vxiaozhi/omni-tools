@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "electric-charge-converter",
+  "version": "1.0.0",
+  "entry": "/plugins/electric-charge-converter/index.html",
+  "category": "converter",
+  "tags": [
+    "converter",
+    "electric",
+    "charge"
+  ],
+  "icon": "Binary",
+  "featured": false,
+  "sortOrder": 2143,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Electric charge converter",
+      "description": "Convert coulombs, ampere-minutes, ampere-hours, and milliampere-hours.",
+      "help": "Convert coulombs, ampere-minutes, ampere-hours, and milliampere-hours. All calculations and transformations run locally in this browser sandbox."
+    },
+    "zh": {
+      "name": "电荷转换器",
+      "description": "电荷转换器，全部换算在浏览器本地完成。",
+      "help": "电荷转换器，全部换算在浏览器本地完成。 全部计算与转换均在当前浏览器沙箱内完成。"
+    }
+  }
+}

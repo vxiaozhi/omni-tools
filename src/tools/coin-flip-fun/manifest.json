@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "coin-flip-fun",
+  "version": "1.0.0",
+  "entry": "/plugins/coin-flip-fun/index.html",
+  "category": "fun",
+  "tags": [
+    "fun",
+    "coin",
+    "flip"
+  ],
+  "icon": "Wrench",
+  "featured": false,
+  "sortOrder": 2473,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Coin flipper",
+      "description": "Use a browser-local coin flipper with no tracking or network calls.",
+      "help": "Use a browser-local coin flipper with no tracking or network calls. All calculations and transformations run locally in this browser sandbox."
+    },
+    "zh": {
+      "name": "硬币正反面",
+      "description": "使用本地硬币正反面，不追踪、不联网。",
+      "help": "使用本地硬币正反面，不追踪、不联网。 全部计算与转换均在当前浏览器沙箱内完成。"
+    }
+  }
+}

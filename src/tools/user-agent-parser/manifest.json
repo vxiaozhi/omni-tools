@@ -4,7 +4,7 @@
   "pluginId": "user-agent-parser",
   "version": "1.0.0",
   "entry": "/plugins/user-agent-parser/index.html",
-  "category": "web",
+  "category": "network",
   "tags": [
     "web",
     "user",

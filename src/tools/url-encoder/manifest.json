@@ -4,7 +4,7 @@
   "pluginId": "url-encoder",
   "version": "1.0.0",
   "entry": "/plugins/url-encoder/index.html",
-  "category": "web",
+  "category": "encoding",
   "tags": ["url", "encode", "decode"],
   "icon": "Link2",
   "featured": true,

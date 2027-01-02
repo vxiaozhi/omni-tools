@@ -4,7 +4,7 @@
   "pluginId": "temperature-converter",
   "version": "1.0.0",
   "entry": "/plugins/temperature-converter/index.html",
-  "category": "measurement",
+  "category": "converter",
   "tags": [
     "measurement",
     "temperature",

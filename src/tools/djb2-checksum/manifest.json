@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "djb2-checksum",
+  "version": "1.0.0",
+  "entry": "/plugins/djb2-checksum/index.html",
+  "category": "security",
+  "tags": [
+    "security",
+    "djb2",
+    "checksum"
+  ],
+  "icon": "Fingerprint",
+  "featured": false,
+  "sortOrder": 2169,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "DJB2 checksum",
+      "description": "Calculate a DJB2 checksum locally.",
+      "help": "Calculate a DJB2 checksum locally. All calculations and transformations run locally in this browser sandbox."
+    },
+    "zh": {
+      "name": "DJB2 校验和",
+      "description": "DJB2 校验和，所有计算均在浏览器本地完成。",
+      "help": "DJB2 校验和，所有计算均在浏览器本地完成。 全部计算与转换均在当前浏览器沙箱内完成。"
+    }
+  }
+}

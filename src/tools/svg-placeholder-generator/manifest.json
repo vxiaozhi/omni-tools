@@ -4,7 +4,7 @@
   "pluginId": "svg-placeholder-generator",
   "version": "1.0.0",
   "entry": "/plugins/svg-placeholder-generator/index.html",
-  "category": "images-videos",
+  "category": "images-media",
   "tags": [
     "images-videos",
     "svg",

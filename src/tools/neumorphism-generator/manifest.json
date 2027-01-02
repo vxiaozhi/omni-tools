@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "neumorphism-generator",
+  "version": "1.0.0",
+  "entry": "/plugins/neumorphism-generator/index.html",
+  "category": "design",
+  "tags": [
+    "design",
+    "neumorphism",
+    "generator"
+  ],
+  "icon": "Wrench",
+  "featured": false,
+  "sortOrder": 2302,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Neumorphism generator",
+      "description": "Generate a soft neumorphic surface style.",
+      "help": "Generate a soft neumorphic surface style. All calculations and transformations run locally in this browser sandbox."
+    },
+    "zh": {
+      "name": "新拟态效果生成器",
+      "description": "新拟态效果生成器，全部计算与生成均在浏览器本地完成。",
+      "help": "新拟态效果生成器，全部计算与生成均在浏览器本地完成。 全部计算与转换均在当前浏览器沙箱内完成。"
+    }
+  }
+}

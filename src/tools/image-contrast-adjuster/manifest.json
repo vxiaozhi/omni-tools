@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "image-contrast-adjuster",
+  "version": "1.0.0",
+  "entry": "/plugins/image-contrast-adjuster/index.html",
+  "category": "images-media",
+  "tags": [
+    "images-media",
+    "image",
+    "contrast",
+    "adjuster"
+  ],
+  "icon": "Wrench",
+  "featured": false,
+  "sortOrder": 2362,
+  "capabilities": [
+    "file.read",
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Image contrast adjuster",
+      "description": "Adjust image contrast.",
+      "help": "Adjust image contrast. All calculations and transformations run locally in this browser sandbox."
+    },
+    "zh": {
+      "name": "图片对比度调整器",
+      "description": "图片对比度调整器，图片只在本页浏览器内存中处理。",
+      "help": "图片对比度调整器，图片只在本页浏览器内存中处理。 全部计算与转换均在当前浏览器沙箱内完成。"
+    }
+  }
+}

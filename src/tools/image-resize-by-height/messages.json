@@ -1,0 +1,18 @@
+{
+  "en": {
+    "loadImage": "Choose image",
+    "chooseImage": "Choose a PNG, JPEG, WebP, or GIF image to process locally.",
+    "processing": "Processing locally…",
+    "output": "Output",
+    "copy": "Copy result",
+    "download": "Download result"
+  },
+  "zh": {
+    "loadImage": "选择图片",
+    "chooseImage": "选择 PNG、JPEG、WebP 或 GIF 图片，在本地进行处理。",
+    "processing": "正在本地处理…",
+    "output": "输出结果",
+    "copy": "复制结果",
+    "download": "下载结果"
+  }
+}

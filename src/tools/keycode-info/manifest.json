@@ -4,7 +4,7 @@
   "pluginId": "keycode-info",
   "version": "1.0.0",
   "entry": "/plugins/keycode-info/index.html",
-  "category": "web",
+  "category": "development",
   "tags": [
     "web",
     "keycode",

@@ -1,0 +1,31 @@
+import { describe, expect, it } from "vitest";
+import { spec } from "./logic";
+
+const normalValues = {
+  "query": ""
+};
+const edgeValues = {
+  "query": "__no_match__"
+};
+
+function hasOutput(result: ReturnType<typeof spec.run>) {
+  return result.ok && (
+    result.text !== undefined ||
+    Boolean(result.rows?.length) ||
+    Boolean(result.table) ||
+    Boolean(result.image) ||
+    Boolean(result.notice)
+  );
+}
+
+describe("dns-record-types-reference", () => {
+  it("produces a result for representative input", () => {
+    const result = spec.run(normalValues, "en");
+    expect(hasOutput(result)).toBe(true);
+  });
+
+  it("handles a boundary or invalid input", () => {
+    const result = spec.run(edgeValues, "en");
+    expect(result.ok).toBe(true);
+  });
+});

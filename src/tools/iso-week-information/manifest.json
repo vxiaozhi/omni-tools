@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "iso-week-information",
+  "version": "1.0.0",
+  "entry": "/plugins/iso-week-information/index.html",
+  "category": "time",
+  "tags": [
+    "time",
+    "iso",
+    "week",
+    "information"
+  ],
+  "icon": "Clock3",
+  "featured": false,
+  "sortOrder": 2213,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "ISO week information",
+      "description": "Compute iso week information entirely in the browser.",
+      "help": "Compute iso week information entirely in the browser. All calculations and transformations run locally in this browser sandbox."
+    },
+    "zh": {
+      "name": "ISO 周信息",
+      "description": "在浏览器本地完成ISO 周信息。",
+      "help": "在浏览器本地完成ISO 周信息。 全部计算与转换均在当前浏览器沙箱内完成。"
+    }
+  }
+}

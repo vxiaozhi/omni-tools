@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "iana-time-zone-reference",
+  "version": "1.0.0",
+  "entry": "/plugins/iana-time-zone-reference/index.html",
+  "category": "time",
+  "tags": [
+    "time",
+    "iana",
+    "zone",
+    "reference"
+  ],
+  "icon": "Clock3",
+  "featured": false,
+  "sortOrder": 2220,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "IANA time zone reference",
+      "description": "Search common IANA time zone identifiers.",
+      "help": "Search common IANA time zone identifiers. All calculations and transformations run locally in this browser sandbox."
+    },
+    "zh": {
+      "name": "IANA 时区速查",
+      "description": "离线搜索常见 IANA 时区标识符。",
+      "help": "离线搜索常见 IANA 时区标识符。 全部计算与转换均在当前浏览器沙箱内完成。"
+    }
+  }
+}

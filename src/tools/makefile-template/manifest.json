@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "makefile-template",
+  "version": "1.0.0",
+  "entry": "/plugins/makefile-template/index.html",
+  "category": "development",
+  "tags": [
+    "development",
+    "makefile",
+    "template"
+  ],
+  "icon": "Braces",
+  "featured": false,
+  "sortOrder": 2039,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Makefile starter generator",
+      "description": "Fill a locally generated makefile starter generator from reusable fields.",
+      "help": "Fill a locally generated makefile starter generator from reusable fields. All calculations and transformations run locally in this browser sandbox."
+    },
+    "zh": {
+      "name": "Makefile 起始模板",
+      "description": "通过字段在本地生成Makefile 起始模板。",
+      "help": "通过字段在本地生成Makefile 起始模板。 全部计算与转换均在当前浏览器沙箱内完成。"
+    }
+  }
+}

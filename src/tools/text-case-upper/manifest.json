@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "text-case-upper",
+  "version": "1.0.0",
+  "entry": "/plugins/text-case-upper/index.html",
+  "category": "text",
+  "tags": [
+    "text",
+    "case",
+    "upper"
+  ],
+  "icon": "Wrench",
+  "featured": false,
+  "sortOrder": 2058,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Uppercase text converter",
+      "description": "Convert text into upper form without sending it anywhere.",
+      "help": "Convert text into upper form without sending it anywhere. All calculations and transformations run locally in this browser sandbox."
+    },
+    "zh": {
+      "name": "转大写",
+      "description": "在浏览器本地将文本转换为 upper 格式。",
+      "help": "在浏览器本地将文本转换为 upper 格式。 全部计算与转换均在当前浏览器沙箱内完成。"
+    }
+  }
+}

@@ -4,7 +4,7 @@
   "pluginId": "rsa-key-pair-generator",
   "version": "1.0.0",
   "entry": "/plugins/rsa-key-pair-generator/index.html",
-  "category": "crypto",
+  "category": "security",
   "tags": [
     "crypto",
     "rsa",

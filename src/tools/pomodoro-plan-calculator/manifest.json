@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "pomodoro-plan-calculator",
+  "version": "1.0.0",
+  "entry": "/plugins/pomodoro-plan-calculator/index.html",
+  "category": "productivity",
+  "tags": [
+    "productivity",
+    "pomodoro",
+    "plan",
+    "calculator"
+  ],
+  "icon": "Wrench",
+  "featured": false,
+  "sortOrder": 2386,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Pomodoro plan calculator",
+      "description": "Calculate pomodoro plan calculator locally.",
+      "help": "Calculate pomodoro plan calculator locally. All calculations and transformations run locally in this browser sandbox."
+    },
+    "zh": {
+      "name": "番茄钟计划计算器",
+      "description": "在浏览器本地完成番茄钟计划计算器。",
+      "help": "在浏览器本地完成番茄钟计划计算器。 全部计算与转换均在当前浏览器沙箱内完成。"
+    }
+  }
+}

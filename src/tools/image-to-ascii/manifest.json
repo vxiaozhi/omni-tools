@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "image-to-ascii",
+  "version": "1.0.0",
+  "entry": "/plugins/image-to-ascii/index.html",
+  "category": "images-media",
+  "tags": [
+    "images-media",
+    "image",
+    "to",
+    "ascii"
+  ],
+  "icon": "Wrench",
+  "featured": false,
+  "sortOrder": 2374,
+  "capabilities": [
+    "file.read",
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Image to ASCII art",
+      "description": "Convert image luminance to text characters.",
+      "help": "Convert image luminance to text characters. All calculations and transformations run locally in this browser sandbox."
+    },
+    "zh": {
+      "name": "图片转 ASCII 艺术",
+      "description": "图片转 ASCII 艺术，图片只在本页浏览器内存中处理。",
+      "help": "图片转 ASCII 艺术，图片只在本页浏览器内存中处理。 全部计算与转换均在当前浏览器沙箱内完成。"
+    }
+  }
+}

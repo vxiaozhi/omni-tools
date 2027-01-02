@@ -30,19 +30,26 @@ const iconMap: Record<string, LucideIcon> = {
 };
 
 const categoryNames: Record<string, { en: string; zh: string }> = {
-  "crypto": { en: "Crypto", zh: "密码与安全" },
-  "converter": { en: "Converter", zh: "格式转换" },
-  "images-videos": { en: "Images & Videos", zh: "图像与视频" },
-  "development": { en: "Development", zh: "开发辅助" },
-  "network": { en: "Network", zh: "网络工具" },
-  "math": { en: "Math", zh: "数学" },
-  "measurement": { en: "Measurement", zh: "测量与计时" },
-  "text": { en: "Text", zh: "文本" },
+  development: { en: "Development", zh: "开发辅助" },
+  text: { en: "Text", zh: "文本" },
   data: { en: "Data", zh: "数据处理" },
-  web: { en: "Web", zh: "Web 开发" },
+  converter: { en: "Converter", zh: "单位转换" },
   encoding: { en: "Encoding", zh: "编码转换" },
-  developer: { en: "Developer", zh: "开发辅助" },
-  time: { en: "Time", zh: "时间" }
+  security: { en: "Security", zh: "安全与隐私" },
+  network: { en: "Network", zh: "网络工具" },
+  time: { en: "Time", zh: "时间" },
+  math: { en: "Math", zh: "数学" },
+  finance: { en: "Finance", zh: "财务" },
+  business: { en: "Business", zh: "商业" },
+  design: { en: "Design", zh: "设计与配色" },
+  generator: { en: "Generator", zh: "生成器" },
+  "images-media": { en: "Images & Media", zh: "图像与媒体" },
+  productivity: { en: "Productivity", zh: "效率" },
+  ai: { en: "AI Prompts", zh: "AI 提示词" },
+  health: { en: "Health", zh: "健康" },
+  life: { en: "Life", zh: "生活" },
+  education: { en: "Education", zh: "教育" },
+  fun: { en: "Fun", zh: "趣味" }
 };
 
 function categoryLabel(category: string, locale: "en" | "zh") {

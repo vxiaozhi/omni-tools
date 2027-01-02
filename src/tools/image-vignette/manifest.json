@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "image-vignette",
+  "version": "1.0.0",
+  "entry": "/plugins/image-vignette/index.html",
+  "category": "images-media",
+  "tags": [
+    "images-media",
+    "image",
+    "vignette"
+  ],
+  "icon": "Wrench",
+  "featured": false,
+  "sortOrder": 2372,
+  "capabilities": [
+    "file.read",
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Image vignette effect",
+      "description": "Add a radial vignette around the image edges.",
+      "help": "Add a radial vignette around the image edges. All calculations and transformations run locally in this browser sandbox."
+    },
+    "zh": {
+      "name": "图片暗角效果",
+      "description": "图片暗角效果，图片只在本页浏览器内存中处理。",
+      "help": "图片暗角效果，图片只在本页浏览器内存中处理。 全部计算与转换均在当前浏览器沙箱内完成。"
+    }
+  }
+}

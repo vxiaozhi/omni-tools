@@ -4,7 +4,7 @@
   "pluginId": "hmac-generator",
   "version": "1.0.0",
   "entry": "/plugins/hmac-generator/index.html",
-  "category": "crypto",
+  "category": "security",
   "tags": [
     "crypto",
     "hmac",

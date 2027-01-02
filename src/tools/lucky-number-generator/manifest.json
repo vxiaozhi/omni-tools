@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "hostProtocol": "1.1.0",
+  "pluginId": "lucky-number-generator",
+  "version": "1.0.0",
+  "entry": "/plugins/lucky-number-generator/index.html",
+  "category": "fun",
+  "tags": [
+    "fun",
+    "lucky",
+    "number",
+    "generator"
+  ],
+  "icon": "Wrench",
+  "featured": false,
+  "sortOrder": 2484,
+  "capabilities": [
+    "clipboard.write",
+    "download.create"
+  ],
+  "i18n": {
+    "en": {
+      "name": "Lucky number generator",
+      "description": "Use a browser-local lucky number generator with no tracking or network calls.",
+      "help": "Use a browser-local lucky number generator with no tracking or network calls. All calculations and transformations run locally in this browser sandbox."
+    },
+    "zh": {
+      "name": "幸运数字生成器",
+      "description": "使用本地幸运数字生成器，不追踪、不联网。",
+      "help": "使用本地幸运数字生成器，不追踪、不联网。 全部计算与转换均在当前浏览器沙箱内完成。"
+    }
+  }
+}
