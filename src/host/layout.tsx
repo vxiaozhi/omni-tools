@@ -29,7 +29,9 @@ export function Layout({ children }: { children: ReactNode }) {
               height={36}
               className="h-9 w-9 shrink-0"
             />
-            OmniTools
+            <span>
+              <span className="text-brand-600">Omni</span>Tools
+            </span>
           </a>
           <div className="flex items-center gap-2">
             <HostSlot name="header-actions" />

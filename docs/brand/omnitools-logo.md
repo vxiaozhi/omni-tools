@@ -1,17 +1,18 @@
 # OmniTools logo
 
 The OmniTools identity uses a compact geometric mark called **Omni Loop**. Four
-rounded corner arcs form an open `O` around a clear central cross. The mark
-represents a collection of tools arranged around one shared, local-first
-workspace.
+colorful rounded corner arcs form an open `O` around a clear central cross on a
+deep ink tile. The mark represents a collection of tools arranged around one
+shared, local-first workspace.
 
 The horizontal lockup pairs the mark with a custom monoline `OmniTools`
-wordmark. All wordmark lettering is outlined as vector paths, so the lockup does
-not depend on a locally installed font.
+wordmark: `Omni` uses the core brand blue, `Tools` uses ink, and the `i` dot uses
+the magenta accent. All wordmark lettering is outlined as vector paths, so the
+lockup does not depend on a locally installed font.
 
 ## Files
 
-- `omnitools-mark.svg` — primary mark on the brand-blue rounded tile.
+- `omnitools-mark.svg` — primary color mark on the ink rounded tile.
 - `omnitools-mark-mono.svg` — transparent monochrome mark for light surfaces.
 - `omnitools-lockup.svg` — horizontal mark plus wordmark.
 - `favicon.ico` — 16, 32 and 48 pixel browser icon.
@@ -23,13 +24,16 @@ not depend on a locally installed font.
 
 | Token | Value | Use |
 | --- | --- | --- |
-| Brand blue | `#176FCA` | Primary tile and accent |
-| Ink | `#17212B` | Wordmark and monochrome mark |
-| White | `#FFFFFF` | Loop inside the blue tile |
-| Bright blue | `#2488E8` | Supporting interface accent |
+| Ink | `#17212B` | Tile, `Tools` wordmark and monochrome mark |
+| Aqua | `#22D3EE` | Top-left loop arc |
+| Signal blue | `#2F80ED` | Top-right loop arc |
+| Violet | `#7C5CFC` | Bottom-right loop arc |
+| Magenta | `#EC4899` | Bottom-left loop arc and `i` dot |
+| Brand blue | `#176FCA` | `Omni` wordmark and primary interface accent |
 | Mist | `#F4F7FB` | Light background reference |
 
-Use flat fills only. Do not add gradients, shadows, outlines or texture.
+Keep each element a flat fill. Do not add gradients, shadows, outlines or
+texture.
 
 ## Clear space and minimum size
 
@@ -40,12 +44,12 @@ Use flat fills only. Do not add gradients, shadows, outlines or texture.
 
 ## Backgrounds
 
-- Use the primary blue-tile mark on white and mist surfaces.
+- Use the primary color mark on white and mist surfaces.
 - Use the monochrome mark on solid light surfaces where single-color output is
   required. Replace `#17212B` with white when a reverse mark is needed on a dark
   background.
-- Use the full-bleed blue exports for platform icon slots. The loop stays inside
-  the maskable safe zone.
+- Use the full-bleed ink exports for platform icon slots. The colored loop stays
+  inside the maskable safe zone.
 
 ## Don't
 
@@ -63,12 +67,12 @@ From the repository root, regenerate them with ImageMagick:
 
 ```bash
 convert -background none -density 384 public/assets/brand/omnitools-mark.svg \
-  -resize 180x180 -background '#176FCA' -alpha remove -alpha off \
+  -resize 180x180 -background '#17212B' -alpha remove -alpha off \
   public/assets/brand/apple-touch-icon.png
-convert -background '#176FCA' -alpha remove -alpha off \
+convert -background '#17212B' -alpha remove -alpha off \
   -density 384 public/assets/brand/omnitools-mark.svg \
   -resize 192x192 public/assets/brand/favicon-192.png
-convert -background '#176FCA' -alpha remove -alpha off \
+convert -background '#17212B' -alpha remove -alpha off \
   -density 384 public/assets/brand/omnitools-mark.svg \
   -resize 512x512 public/assets/brand/favicon-512.png
 convert -background none -density 384 public/assets/brand/omnitools-mark.svg \
